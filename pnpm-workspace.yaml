@@ -11,9 +11,9 @@ catalog:
   "@playwright/test": ^1.65.1
   "@styleframe/license": ^2.0.2
   "@types/node": ^22.20.5
-  "@uxfront/oxfmt-config": ^0.2.0
+  "@uxfront/oxfmt-config": ^0.2.1
   "@uxfront/oxlint-config": ^0.2.0
-  "@uxfront/typescript-config": ^0.2.0
+  "@uxfront/typescript-config": ^0.2.1
   "@vitest/coverage-v8": ^4.1.8
   bumpp: ^10.4.1
   chokidar: ^4.0.3
@@ -56,11 +56,11 @@ catalogs:
     # where the layer's critical-path plugin doesn't move them out of the head.
     "@nuxt/fonts": ^0.14.0
     "@nuxt/kit": ^4.6.4
-    "@uxfront/layer-docs": ^0.9.1
-    "@uxfront/layer-ui": ^0.1.11
-    "@uxfront/scene": ^0.5.1
-    "@uxfront/site-checks": 0.1.0
-    "@uxfront/ui": ^0.9.1
+    "@uxfront/layer-docs": ^0.11.0
+    "@uxfront/layer-ui": ^0.2.0
+    "@uxfront/scene": ^0.6.0
+    "@uxfront/site-checks": 0.1.1
+    "@uxfront/ui": ^0.10.0
     "@vueuse/core": ^14.4.0
     docus: ^5.15.0
     # Nitro 2 runs h3 1, but Nuxt can find the docs server's h3 types through
