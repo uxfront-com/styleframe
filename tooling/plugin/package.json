@@ -86,7 +86,7 @@
 		"@types/node": "catalog:",
 		"@vitest/coverage-v8": "catalog:",
 		"nodemon": "^3.1.14",
-		"rollup": "^4.68.8",
+		"rollup": "^4.68.9",
 		"tsdown": "catalog:",
 		"tsx": "catalog:",
 		"typescript": "catalog:",

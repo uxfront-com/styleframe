@@ -7,10 +7,10 @@ packages:
   - tooling/**
 
 catalog:
-  "@microsoft/api-extractor": ^7.60.1
+  "@microsoft/api-extractor": ^7.60.2
   "@playwright/test": ^1.65.1
   "@styleframe/license": ^2.0.2
-  "@types/node": ^22.20.5
+  "@types/node": ^22.20.7
   "@uxfront/oxfmt-config": ^0.2.0
   "@uxfront/oxlint-config": ^0.2.0
   "@uxfront/typescript-config": ^0.2.0
@@ -24,9 +24,9 @@ catalog:
   importree: ^2.0.1
   jiti: ^2.7.0
   jsdom: ^29.1.1
-  lint-staged: ^17.6.2
+  lint-staged: ^17.6.3
   npm-run-all2: ^9.1.0
-  nuxt: ^4.6.4
+  nuxt: ^4.7.0
   oxfmt: ^0.80.0
   oxlint: ^1.95.0
   playwright: ^1.65.1
@@ -37,7 +37,7 @@ catalog:
   turbo: ^2.11.13
   typescript: ^7.0.2
   unplugin-dts: ^1.1.2
-  vite: ^8.3.8
+  vite: ^8.4.0
   vite-plugin-dts: ^5.1.2
   vite-plugin-node: ^8.0.0
   vitest: ^4.1.8
@@ -47,22 +47,22 @@ catalogs:
   # The docs app (apps/docs) runs on Open Components' setup, at its versions: Docus
   # on the UXFront layers. The other apps stay on `nuxt`, and share its `vue`.
   docs:
-    "@iconify-json/lucide": ^1.2.158
-    "@iconify-json/simple-icons": ^1.2.103
-    "@iconify-json/vscode-icons": ^1.2.100
-    "@nuxt/content": ^3.17.0
+    "@iconify-json/lucide": ^1.2.161
+    "@iconify-json/simple-icons": ^1.2.104
+    "@iconify-json/vscode-icons": ^1.2.101
+    "@nuxt/content": 3.17.0
     # @uxfront/layer-ui's range. Nuxt otherwise loads the @nuxt/fonts pnpm
     # hoisted, the nuxt catalog's 1.x, which writes fonts to /_nuxt/fonts/,
     # where the layer's critical-path plugin doesn't move them out of the head.
     "@nuxt/fonts": ^0.14.0
-    "@nuxt/kit": ^4.6.4
+    "@nuxt/kit": ^4.7.0
     "@uxfront/layer-docs": ^0.9.1
     "@uxfront/layer-ui": ^0.1.11
     "@uxfront/scene": ^0.5.1
     "@uxfront/site-checks": 0.1.0
     "@uxfront/ui": ^0.9.1
     "@vueuse/core": ^14.4.0
-    docus: ^5.15.0
+    docus: ^5.15.1
     # Nitro 2 runs h3 1, but Nuxt can find the docs server's h3 types through
     # pnpm's hoisting, which may pick the h3 2 of Docus's MCP toolkit and fail
     # the typecheck. The app's own h3 keeps both on 1.
@@ -70,7 +70,7 @@ catalogs:
     nuxt: ^4.5.2
     vue-router: ^5.3.1
   nuxt:
-    "@iconify-json/devicon": 1.2.84
+    "@iconify-json/devicon": 1.2.85
     "@iconify-json/lucide": 1.2.112
     "@iconify-json/material-symbols": 1.2.101
     "@iconify-json/mdi": 1.2.3
@@ -81,11 +81,11 @@ catalogs:
     "@nuxt/fonts": 1.2.0
     "@nuxt/image": 1.11.0
     "@nuxt/kit": 4.6.4
-    "@nuxt/schema": 4.6.4
+    "@nuxt/schema": 4.7.0
     "@nuxt/scripts": 0.11.13
     "@nuxt/test-utils": 3.19.2
     "@nuxt/ui": 4.13.1
-    "@nuxtjs/i18n": 10.6.0
+    "@nuxtjs/i18n": 10.7.0
     "@nuxtjs/mdc": 0.23.4
     "@nuxtjs/robots": 6.1.1
     "@nuxtjs/sitemap": 9.1.0
@@ -106,12 +106,12 @@ catalogs:
     nuxt-llms: 0.3.2
     nuxt-og-image: 6.6.0
     pkg-types: 2.4.0
-    posthog-js: 1.454.0
+    posthog-js: 1.455.4
     tailwindcss: 4.3.5
     typescript: ^6.0.3
     ufo: 1.6.4
     unist-util-visit: 5.2.0
-    vite: ^8.3.8
+    vite: ^8.4.0
     vue: ^3.5.46
     vue-router: 4.5.1
     vue-tsc: ^3.3.14
