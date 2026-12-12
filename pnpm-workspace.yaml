@@ -11,9 +11,9 @@ catalog:
   "@playwright/test": ^1.65.1
   "@styleframe/license": ^2.0.2
   "@types/node": ^22.20.5
-  "@uxfront/oxfmt-config": ^0.2.0
+  "@uxfront/oxfmt-config": ^0.2.1
   "@uxfront/oxlint-config": ^0.2.0
-  "@uxfront/typescript-config": ^0.2.0
+  "@uxfront/typescript-config": ^0.2.2
   "@vitest/coverage-v8": ^4.1.8
   bumpp: ^10.4.1
   chokidar: ^4.0.3
@@ -51,16 +51,16 @@ catalogs:
     "@iconify-json/simple-icons": ^1.2.103
     "@iconify-json/vscode-icons": ^1.2.100
     "@nuxt/content": ^3.17.0
-    # @uxfront/layer-ui's range. Nuxt otherwise loads the @nuxt/fonts pnpm
-    # hoisted, the nuxt catalog's 1.x, which writes fonts to /_nuxt/fonts/,
-    # where the layer's critical-path plugin doesn't move them out of the head.
-    "@nuxt/fonts": ^0.14.0
+    # @uxfront/layer-ui's range. Since layer-ui 0.2, @nuxt/fonts 1.x writes the
+    # fonts to /_nuxt/fonts/, and the layer's critical-path plugin moves them
+    # out of the head from there.
+    "@nuxt/fonts": ^1.2.0
     "@nuxt/kit": ^4.6.4
-    "@uxfront/layer-docs": ^0.9.1
-    "@uxfront/layer-ui": ^0.1.11
-    "@uxfront/scene": ^0.5.1
-    "@uxfront/site-checks": 0.1.0
-    "@uxfront/ui": ^0.9.1
+    "@uxfront/layer-docs": ^0.12.0
+    "@uxfront/layer-ui": ^0.2.3
+    "@uxfront/scene": ^0.8.1
+    "@uxfront/site-checks": 0.1.2
+    "@uxfront/ui": ^0.10.3
     "@vueuse/core": ^14.4.0
     docus: ^5.15.0
     # Nitro 2 runs h3 1, but Nuxt can find the docs server's h3 types through
@@ -126,10 +126,15 @@ allowBuilds:
   unrs-resolver: true
   vue-demi: true
 
-# pnpm 11 rejects versions published in the last 24 hours. This first-party
-# version was published on 2026-11-24, so it is excluded by exact version.
+# pnpm 11 rejects versions published in the last 24 hours. These first-party
+# versions were published on 2026-12-12, so each is excluded by exact version.
 minimumReleaseAgeExclude:
-  - "@uxfront/layer-docs@0.9.1"
+  - "@uxfront/layer-docs@0.12.0"
+  - "@uxfront/layer-ui@0.2.3"
+  - "@uxfront/scene@0.8.1"
+  - "@uxfront/site-checks@0.1.2"
+  - "@uxfront/typescript-config@0.2.2"
+  - "@uxfront/ui@0.10.3"
 
 # These modules import `nuxt` at runtime without depending on it, so they ran
 # whichever Nuxt pnpm hoisted, which needn't be the app's: the docs app runs a
