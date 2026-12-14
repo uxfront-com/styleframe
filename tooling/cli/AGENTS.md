@@ -19,6 +19,7 @@ src/
 ├── index.ts              # Main CLI entry, command registration, run()
 ├── constants.ts          # Documentation URLs
 ├── utils.ts              # fileExists(), parseJsonc()
+├── extensions.ts         # Loads *.styleframe.ts files into the config's instance, for `build`
 ├── typecheck.ts          # Type-checks an entry with the project's TypeScript, for `check --typecheck`
 ├── vite-env.d.ts         # Vite type declarations
 └── commands/
@@ -81,10 +82,13 @@ Builds Styleframe configuration into output artifacts.
 | `entry` | `string` (positional) | `styleframe.config.ts` | — | Entry point file |
 | `outputDir` | `string` | `styleframe` | `o`, `out` | Output directory |
 | `clean` | `boolean` | `false` | — | Clean output directory before build |
+| `include` | `string` | `**/*.styleframe.ts` | — | Glob of the extension files to load |
+| `exclude` | `string` | — | — | Glob of the extension files to skip |
 
 **Behavior:**
 - Loads configuration using `@styleframe/loader`
-- Transpiles and builds Styleframe definitions
+- Finds `*.styleframe.ts` files under the working directory with the loader's `discoverStyleframeFiles`, the plugin's discovery, and loads them in alphabetical order (`extensions.ts`). Each file's `virtual:styleframe` resolves to a shim whose `styleframe()` returns the config's instance. Two files that export the same name fail the build with exit code 1
+- Transpiles and builds Styleframe definitions. The `index.ts` it writes declares `styleframe()` too, so a project that maps `virtual:styleframe` to it in `paths` type-checks its extension files and its components
 - Outputs artifacts to the specified directory
 - Displays success/error messages via consola
 

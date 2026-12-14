@@ -3,5 +3,7 @@
 	"compilerOptions": {
 		"tsBuildInfoFile": ".tsbuildinfo"
 	},
-	"include": ["src/**/*.ts", "playground/**/*.ts", "tsdown.config.ts", "vite.config.ts"]
+	"include": ["src/**/*.ts", "playground/**/*.ts", "tsdown.config.ts", "vite.config.ts"],
+	// Its own tsconfig maps `virtual:styleframe` to a build output that a test writes
+	"exclude": ["src/commands/__fixtures__/extensions"]
 }

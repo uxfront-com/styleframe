@@ -13,6 +13,11 @@ import { createUtilityFunction, createVariableFunction, styleframe } from "@styl
 
 import { createFile, transpile } from "./transpile";
 
+const EMPTY_TS_MODULE = `import type { Styleframe } from '@styleframe/core';
+
+export declare function styleframe(): Styleframe;
+`;
+
 describe("transpile", () => {
 	let instance: Styleframe;
 	let variable: ReturnType<typeof createVariableFunction>;
@@ -70,7 +75,7 @@ describe("transpile", () => {
 			expect(output.files[0]!.name).toBe("index.css");
 			expect(output.files[0]!.content).toEqual("");
 			expect(output.files[1]!.name).toBe("index.ts");
-			expect(output.files[1]!.content).toEqual("");
+			expect(output.files[1]!.content).toEqual(EMPTY_TS_MODULE);
 		});
 
 		it("should transpile a simple variable", async () => {
@@ -84,7 +89,7 @@ describe("transpile", () => {
 \t--primary-color: #006cff;
 }`);
 			expect(output.files[1]!.name).toBe("index.ts");
-			expect(output.files[1]!.content).toEqual("");
+			expect(output.files[1]!.content).toEqual(EMPTY_TS_MODULE);
 		});
 
 		it("should transpile multiple variables", async () => {

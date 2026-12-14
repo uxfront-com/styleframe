@@ -16,6 +16,8 @@ Runtime module loading and configuration management for the Styleframe CSS-in-Ty
 import {
   loadConfiguration,
   watchConfiguration,
+  discoverStyleframeFiles,
+  sortByLoadOrder,
   loadModule,
   loadExtensionModule,
   trackExports,
@@ -80,6 +82,22 @@ const { config, configFile, unwatch } = await watchConfiguration({
 // Stop watching
 await unwatch();
 ```
+
+### discoverStyleframeFiles(options)
+
+Find the `*.styleframe.ts` files under a folder, as absolute paths. The plugin and `styleframe build` both use it. `include` replaces the default `**/*.styleframe.ts` when it isn't empty, and `exclude` adds to the folders it always skips, like `node_modules`, `dist` and `build`.
+
+```ts
+const files = await discoverStyleframeFiles({
+  cwd: process.cwd(),
+  include: [],           // Globs to find (default: ["**/*.styleframe.ts"])
+  exclude: ["legacy/**"] // Globs to skip
+});
+```
+
+### sortByLoadOrder(files, strategy)
+
+Return a sorted copy of the files: `"alphabetical"`, or `"depth-first"`, which puts shallower files first.
 
 ### loadModule(filePath, options?)
 

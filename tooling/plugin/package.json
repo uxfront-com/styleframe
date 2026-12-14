@@ -74,7 +74,6 @@
 		"consola": "catalog:",
 		"importree": "catalog:",
 		"jiti": "catalog:",
-		"tinyglobby": "catalog:",
 		"unplugin": "^3.7.0"
 	},
 	"devDependencies": {
