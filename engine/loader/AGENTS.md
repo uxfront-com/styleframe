@@ -137,7 +137,7 @@ const exports = trackExports(module);
 
 ### build(instance, options?)
 
-Transpile a `Styleframe` instance to CSS and write files to disk. Validates the license before building.
+Transpile a `Styleframe` instance to CSS and write files to disk. Validates the license before building. The `index.ts` it writes starts with a `styleframe()` declaration, so a project with no bundler plugin can map `virtual:styleframe` to it in `paths` and type-check its `*.styleframe.ts` files. The plugin serves the transpiler's output, which has no such declaration.
 
 ```ts
 await build(instance, {

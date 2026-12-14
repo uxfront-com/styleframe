@@ -8,6 +8,21 @@ import { transpile } from "@styleframe/transpiler";
 
 import { directoryExists } from "./utils";
 
+const TS_OUTPUT_FILE = "index.ts";
+
+// With no bundler plugin, a project maps `virtual:styleframe` to the built
+// `index.ts` in `paths`. Its `*.styleframe.ts` files import `styleframe()` from
+// it, which only the plugin provides, so the file declares it for their type
+// check. The plugin serves the transpiler's output, which doesn't carry this.
+const STYLEFRAME_DECLARATION = `import type { Styleframe } from "@styleframe/core";
+
+export declare function styleframe(): Styleframe;
+`;
+
+function withStyleframeDeclaration(content: string): string {
+	return content ? `${STYLEFRAME_DECLARATION}\n${content}` : STYLEFRAME_DECLARATION;
+}
+
 export type BuildOptions = {
 	clean?: boolean;
 	outputDir?: string;
@@ -40,6 +55,9 @@ export async function build(
 			await mkdir(fileOutputDirPath, { recursive: true });
 		}
 
-		await writeFile(filePath, file.content);
+		await writeFile(
+			filePath,
+			file.name === TS_OUTPUT_FILE ? withStyleframeDeclaration(file.content) : file.content,
+		);
 	}
 }

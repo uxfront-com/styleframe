@@ -3,6 +3,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 
 import type { Styleframe } from "@styleframe/core";
+import { isSelector } from "@styleframe/core";
 import { clearJitiCache, createSharedJiti, loadExtensionModule } from "@styleframe/loader";
 
 const VIRTUAL_MODULE_ID = "virtual:styleframe";
@@ -22,10 +23,12 @@ export default { styleframe };
  * file's `virtual:styleframe` import resolves to a shim whose `styleframe()`
  * returns that instance, as the plugin's extension face does.
  *
- * @throws When a file fails to load, or two files export the same name
+ * @throws When a file fails to load, or exports a name the config or another
+ * file exports
  */
 export async function loadExtensionFiles(
 	instance: Styleframe,
+	configFile: string,
 	files: Array<string>,
 ): Promise<void> {
 	const shimDir = await mkdtemp(path.join(tmpdir(), "styleframe-cli-"));
@@ -40,7 +43,13 @@ export async function loadExtensionFiles(
 		const jiti = createSharedJiti({ alias: { [VIRTUAL_MODULE_ID]: shimPath } });
 		// The cache outlives this call, and each file has to run against this instance
 		clearJitiCache(jiti, ...files);
+		// Loading the config marked what it exports with `_exportName`
 		const exportedBy = new Map<string, string>();
+		for (const token of [...instance.root.recipes, ...instance.root.children.filter(isSelector)]) {
+			if (token._exportName) {
+				exportedBy.set(token._exportName, configFile);
+			}
+		}
 
 		for (const file of files) {
 			const { exports } = await loadExtensionModule(file, { jiti });

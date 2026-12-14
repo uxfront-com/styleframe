@@ -29,27 +29,24 @@ export function createRootConsumer(consume: ConsumeFunction) {
 		const hasRecipes = recipesToEmit.length > 0;
 		const hasSelectors = exportedSelectors.length > 0;
 
-		// Declares what the dts output declares, so the module stands in for
-		// `virtual:styleframe` in a `*.styleframe.ts` file's type check
-		const importParts = ["import type { Styleframe } from '@styleframe/core';"];
+		if (!hasRecipes && !hasSelectors) {
+			return "";
+		}
+
+		const parts: Array<string> = [];
 
 		if (hasRecipes) {
-			importParts.push(
+			const importParts = [
 				"import { createRecipe } from '@styleframe/runtime';",
 				"import type { RecipeRuntime, RecipeVariantProps } from '@styleframe/runtime';",
-			);
+			];
 
 			if (context?.shortMap) {
 				importParts.push("import type { ShorteningMap } from '@styleframe/runtime';");
 			}
-		}
 
-		const parts: Array<string> = [
-			`${importParts.join("\n")}\n`,
-			"export declare function styleframe(): Styleframe;\n",
-		];
+			parts.push(`${importParts.join("\n")}\n`);
 
-		if (hasRecipes) {
 			if (context?.shortMap) {
 				parts.push(
 					`const __shortMap: ShorteningMap = ${JSON.stringify(context.shortMap)} as const;\n`,

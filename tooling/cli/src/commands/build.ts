@@ -69,7 +69,7 @@ export default defineCommand({
 
 			if (extensionFiles.length > 0) {
 				consola.info(`Loading ${pluralize(extensionFiles.length, "extension file")}...`);
-				await loadExtensionFiles(instance, extensionFiles);
+				await loadExtensionFiles(instance, configPath, extensionFiles);
 			}
 		} catch (error) {
 			consola.error("Failed to build Styleframe:", error);

@@ -39,7 +39,7 @@ The transpiler uses a **consumer pattern** with three independent pipelines:
 | Pipeline | Output File | Purpose |
 |----------|-------------|---------|
 | **CSS** | `index.css` | Full stylesheet with variables, selectors, utilities, themes, at-rules |
-| **TS** | `index.ts` | Runtime recipe functions and exported selector constants, and a `styleframe()` declaration, so the file stands in for `virtual:styleframe` in a type check |
+| **TS** | `index.ts` | Runtime recipe functions and exported selector constants |
 | **DTS** | `styleframe.d.ts`, `shims.d.ts` | Type declarations for the virtual modules (`virtual:styleframe`, `virtual:styleframe.css`) |
 
 ### Consumer Pipeline Flow

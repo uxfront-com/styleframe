@@ -186,6 +186,68 @@ describe("build", () => {
 			expect(await readdir(outDir)).toEqual([]);
 		});
 
+		it("exits 1 when a file exports a name the config exports", async () => {
+			await writeFile(
+				path.join(cwd, "card.styleframe.ts"),
+				`import { styleframe } from "virtual:styleframe";
+
+const s = styleframe();
+
+export const brandSelector = s.selector(".card", { display: "flex" });
+
+export default s;
+`,
+			);
+
+			expect(await run(path.join(extensionsFixture, "styleframe.config.ts"))).toBe(1);
+			expect(consola.error).toHaveBeenCalledWith(
+				"Failed to build Styleframe:",
+				expect.objectContaining({
+					message: expect.stringMatching(
+						/"brandSelector" is exported by both ".*styleframe\.config\.ts" and "card\.styleframe\.ts"/,
+					),
+				}),
+			);
+			expect(await readdir(outDir)).toEqual([]);
+		});
+
+		it("doesn't load the config again when a glob matches it", async () => {
+			process.chdir(extensionsFixture);
+
+			expect(
+				await run(
+					"styleframe.config.ts",
+					"styleframe",
+					"--include",
+					"{styleframe.config,button.styleframe}.ts",
+				),
+			).toBeUndefined();
+
+			const ts = await readFile(path.join(extensionsFixture, "styleframe", "index.ts"), "utf8");
+			expect(ts.match(/export const brandSelector/g)).toHaveLength(1);
+			expect(ts).toContain("export const buttonRecipe");
+		});
+
+		it("loads them in alphabetical order of their paths", async () => {
+			const setOrder = (value: string) => `import { styleframe } from "virtual:styleframe";
+
+const s = styleframe();
+
+s.selector(".order", { content: "${value}" });
+
+export default s;
+`;
+			await mkdir(path.join(cwd, "a"), { recursive: true });
+			await writeFile(path.join(cwd, "b.styleframe.ts"), setOrder("b"));
+			await writeFile(path.join(cwd, "a", "z.styleframe.ts"), setOrder("a/z"));
+
+			expect(await run(fixture("clean"))).toBeUndefined();
+
+			const css = await readFile(path.join(outDir, "index.css"), "utf8");
+			expect(css.indexOf("content: a/z;")).toBeGreaterThan(-1);
+			expect(css.indexOf("content: a/z;")).toBeLessThan(css.indexOf("content: b;"));
+		});
+
 		it("exits 1 with the file's error when one fails to load", async () => {
 			await writeFile(path.join(cwd, "broken.styleframe.ts"), 'throw new Error("boom");\n');
 

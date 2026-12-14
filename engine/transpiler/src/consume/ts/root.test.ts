@@ -41,13 +41,10 @@ describe("createRootConsumer", () => {
 		}
 	});
 
-	it("should declare styleframe() when the root has no recipes", () => {
+	it("should handle root with no recipes", () => {
 		const result = consumeRoot(root, options);
 
-		expect(result).toEqual(`import type { Styleframe } from '@styleframe/core';
-
-export declare function styleframe(): Styleframe;
-`);
+		expect(result).toEqual("");
 	});
 
 	it("should handle root with single recipe", () => {
@@ -64,11 +61,8 @@ export declare function styleframe(): Styleframe;
 
 		const result = consumeRoot(root, options);
 
-		expect(result).toEqual(`import type { Styleframe } from '@styleframe/core';
-import { createRecipe } from '@styleframe/runtime';
+		expect(result).toEqual(`import { createRecipe } from '@styleframe/runtime';
 import type { RecipeRuntime, RecipeVariantProps } from '@styleframe/runtime';
-
-export declare function styleframe(): Styleframe;
 
 const buttonRecipe = {
     "base": {
@@ -120,11 +114,8 @@ export const button = createRecipe("button", buttonRecipe);
 
 		const result = consumeRoot(root, options);
 
-		expect(result).toEqual(`import type { Styleframe } from '@styleframe/core';
-import { createRecipe } from '@styleframe/runtime';
+		expect(result).toEqual(`import { createRecipe } from '@styleframe/runtime';
 import type { RecipeRuntime, RecipeVariantProps } from '@styleframe/runtime';
-
-export declare function styleframe(): Styleframe;
 
 const buttonRecipe = {
     "base": {
@@ -185,11 +176,8 @@ export const card = createRecipe("card", cardRecipe);
 
 		const result = consumeRoot(root, options);
 
-		expect(result).toEqual(`import type { Styleframe } from '@styleframe/core';
-import { createRecipe } from '@styleframe/runtime';
+		expect(result).toEqual(`import { createRecipe } from '@styleframe/runtime';
 import type { RecipeRuntime, RecipeVariantProps } from '@styleframe/runtime';
-
-export declare function styleframe(): Styleframe;
 
 const chipRecipe = {
     "base": {
@@ -250,11 +238,8 @@ export const chip = createRecipe("chip", chipRecipe);
 
 		const result = consumeRoot(root, options);
 
-		expect(result).toEqual(`import type { Styleframe } from '@styleframe/core';
-import { createRecipe } from '@styleframe/runtime';
+		expect(result).toEqual(`import { createRecipe } from '@styleframe/runtime';
 import type { RecipeRuntime, RecipeVariantProps } from '@styleframe/runtime';
-
-export declare function styleframe(): Styleframe;
 
 const badgeRecipe = {
     "base": {
@@ -321,11 +306,8 @@ export const badge = createRecipe("badge", badgeRecipe);
 
 		const result = consumeRoot(root, options);
 
-		expect(result).toEqual(`import type { Styleframe } from '@styleframe/core';
-import { createRecipe } from '@styleframe/runtime';
+		expect(result).toEqual(`import { createRecipe } from '@styleframe/runtime';
 import type { RecipeRuntime, RecipeVariantProps } from '@styleframe/runtime';
-
-export declare function styleframe(): Styleframe;
 
 const inputRecipe = {
     "base": {
@@ -403,11 +385,8 @@ export const input = createRecipe("input", inputRecipe);
 
 		const result = consumeRoot(root, options);
 
-		expect(result).toEqual(`import type { Styleframe } from '@styleframe/core';
-import { createRecipe } from '@styleframe/runtime';
+		expect(result).toEqual(`import { createRecipe } from '@styleframe/runtime';
 import type { RecipeRuntime, RecipeVariantProps } from '@styleframe/runtime';
-
-export declare function styleframe(): Styleframe;
 
 const alertRecipe = {
     "base": {
@@ -456,11 +435,8 @@ export const alert = createRecipe("alert", alertRecipe);
 
 		const result = consumeRoot(root, options);
 
-		expect(result).toEqual(`import type { Styleframe } from '@styleframe/core';
-import { createRecipe } from '@styleframe/runtime';
+		expect(result).toEqual(`import { createRecipe } from '@styleframe/runtime';
 import type { RecipeRuntime, RecipeVariantProps } from '@styleframe/runtime';
-
-export declare function styleframe(): Styleframe;
 
 const minimalRecipe = {
     "base": {},
@@ -490,11 +466,8 @@ export const minimal = createRecipe("minimal", minimalRecipe);
 
 		const result = consumeRoot(root, options);
 
-		expect(result).toEqual(`import type { Styleframe } from '@styleframe/core';
-import { createRecipe } from '@styleframe/runtime';
+		expect(result).toEqual(`import { createRecipe } from '@styleframe/runtime';
 import type { RecipeRuntime, RecipeVariantProps } from '@styleframe/runtime';
-
-export declare function styleframe(): Styleframe;
 
 const simpleRecipe = {
     "base": {
@@ -604,11 +577,8 @@ export const simple = createRecipe("simple", simpleRecipe);
 
 		const result = consumeRoot(root, options);
 
-		expect(result).toEqual(`import type { Styleframe } from '@styleframe/core';
-import { createRecipe } from '@styleframe/runtime';
+		expect(result).toEqual(`import { createRecipe } from '@styleframe/runtime';
 import type { RecipeRuntime, RecipeVariantProps } from '@styleframe/runtime';
-
-export declare function styleframe(): Styleframe;
 
 const PascalCaseRecipe = {
     "base": {},
@@ -657,11 +627,8 @@ export const kebabCase = createRecipe("kebab-case", kebabCaseRecipe);
 
 		const result = consumeRoot(root, options);
 
-		expect(result).toEqual(`import type { Styleframe } from '@styleframe/core';
-import { createRecipe } from '@styleframe/runtime';
+		expect(result).toEqual(`import { createRecipe } from '@styleframe/runtime';
 import type { RecipeRuntime, RecipeVariantProps } from '@styleframe/runtime';
-
-export declare function styleframe(): Styleframe;
 
 const firstRecipe = {
     "base": {
@@ -692,11 +659,8 @@ export const second = createRecipe("second", secondRecipe);
 
 		const result = consumeRoot(root, customOptions);
 
-		expect(result).toEqual(`import type { Styleframe } from '@styleframe/core';
-import { createRecipe } from '@styleframe/runtime';
+		expect(result).toEqual(`import { createRecipe } from '@styleframe/runtime';
 import type { RecipeRuntime, RecipeVariantProps } from '@styleframe/runtime';
-
-export declare function styleframe(): Styleframe;
 
 const customizedRecipe = {
     "base": {
@@ -719,11 +683,8 @@ export const customized = createRecipe("customized", customizedRecipe);
 
 		const result = consumeRoot(root, options);
 
-		expect(result).toEqual(`import type { Styleframe } from '@styleframe/core';
-import { createRecipe } from '@styleframe/runtime';
+		expect(result).toEqual(`import { createRecipe } from '@styleframe/runtime';
 import type { RecipeRuntime, RecipeVariantProps } from '@styleframe/runtime';
-
-export declare function styleframe(): Styleframe;
 
 const structuredRecipe = {
     "base": {},

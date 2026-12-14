@@ -87,8 +87,8 @@ Builds Styleframe configuration into output artifacts.
 
 **Behavior:**
 - Loads configuration using `@styleframe/loader`
-- Finds `*.styleframe.ts` files under the working directory with the loader's `discoverStyleframeFiles`, the plugin's discovery, and loads them in alphabetical order (`extensions.ts`). Each file's `virtual:styleframe` resolves to a shim whose `styleframe()` returns the config's instance. Two files that export the same name fail the build with exit code 1
-- Transpiles and builds Styleframe definitions. The `index.ts` it writes declares `styleframe()` too, so a project that maps `virtual:styleframe` to it in `paths` type-checks its extension files and its components
+- Finds `*.styleframe.ts` files under the working directory with the loader's `discoverStyleframeFiles`, the plugin's discovery, and loads them in alphabetical order (`extensions.ts`). Each file's `virtual:styleframe` resolves to a shim whose `styleframe()` returns the config's instance. A file that exports a name the config or another file exports fails the build with exit code 1
+- Transpiles and builds Styleframe definitions. The `index.ts` the loader's `build()` writes declares `styleframe()` too, so a project that maps `virtual:styleframe` to it in `paths` type-checks its extension files and its components
 - Outputs artifacts to the specified directory
 - Displays success/error messages via consola
 
