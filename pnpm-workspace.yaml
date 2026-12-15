@@ -56,7 +56,7 @@ catalogs:
     # out of the head from there.
     "@nuxt/fonts": ^1.2.0
     "@nuxt/kit": ^4.6.4
-    "@uxfront/layer-docs": ^0.12.0
+    "@uxfront/layer-docs": ^0.13.0
     "@uxfront/layer-ui": ^0.2.3
     "@uxfront/scene": ^0.8.1
     "@uxfront/site-checks": 0.1.2
@@ -127,14 +127,9 @@ allowBuilds:
   vue-demi: true
 
 # pnpm 11 rejects versions published in the last 24 hours. These first-party
-# versions were published on 2026-12-12 and 2026-12-15, so each is excluded by
-# exact version.
+# versions were published on 2026-12-15, so each is excluded by exact version.
 minimumReleaseAgeExclude:
-  - "@uxfront/layer-docs@0.12.0"
-  - "@uxfront/layer-ui@0.2.3"
-  - "@uxfront/scene@0.8.1"
-  - "@uxfront/site-checks@0.1.2"
-  - "@uxfront/typescript-config@0.2.2"
+  - "@uxfront/layer-app@0.1.1"
   - "@uxfront/ui@0.10.4"
 
 # These modules import `nuxt` at runtime without depending on it, so they ran
