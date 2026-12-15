@@ -140,8 +140,8 @@ catalogs:
       specifier: 0.1.2
       version: 0.1.2
     '@uxfront/ui':
-      specifier: ^0.10.3
-      version: 0.10.3
+      specifier: ^0.10.4
+      version: 0.10.4
     '@vueuse/core':
       specifier: ^14.4.0
       version: 14.4.0
@@ -468,7 +468,7 @@ importers:
         version: 0.8.1
       '@uxfront/ui':
         specifier: catalog:docs
-        version: 0.10.3(vue@3.5.46(typescript@6.0.3))
+        version: 0.10.4(vue@3.5.46(typescript@6.0.3))
       '@vueuse/core':
         specifier: catalog:docs
         version: 14.4.0(vue@3.5.46(typescript@6.0.3))
@@ -6479,8 +6479,8 @@ packages:
   '@uxfront/typescript-config@0.2.2':
     resolution: {integrity: sha512-Gw+bFIP+fvy1z3deR+veSiopb43/VDOlfTw3CZRq1sKhYo9vtHQvzLuIj40iB5VMmHyK/aBWO3zKZM4wQzXrlA==}
 
-  '@uxfront/ui@0.10.3':
-    resolution: {integrity: sha512-BKTvPhAAxQJPY7IWVEZ6oD+Kc2CH0DoeVKuYz+aq2i+VIjLO7dG0pyyxrciooaNi3Sw/Rl5qohvqyMQbaIctiQ==}
+  '@uxfront/ui@0.10.4':
+    resolution: {integrity: sha512-jtMFe7A/UupUXtzifvgTAlXLND+9kXX843bUEp0GdL8r2adWGqJXSopitKYJ249yo8gvgKjuUDrYzb1RAdogpw==}
     peerDependencies:
       vue: ^3.5.0
 
@@ -21726,7 +21726,7 @@ snapshots:
   '@uxfront/layer-docs@0.12.0(da4d37581c6bb22b04d570df4ecf4467)':
     dependencies:
       '@nuxt/kit': 4.6.4(@nuxt/schema@4.6.4(vite@8.3.8(@types/node@24.10.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)))(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.141.0)(rolldown@1.2.19)(unplugin@3.7.0(@farmfe/core@1.7.11(@types/node@24.10.4)(supports-color@10.2.2))(esbuild@0.28.2)(rolldown@1.2.19)(rollup@4.68.8)(vite@8.3.8(@types/node@24.10.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.113.0(cssnano@9.9.0(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.10.4))(svgo@4.1.0)))
-      '@uxfront/ui': 0.10.3(vue@3.5.46(typescript@6.0.3))
+      '@uxfront/ui': 0.10.4(vue@3.5.46(typescript@6.0.3))
       '@vueuse/core': 15.1.0(vue@3.5.46(typescript@6.0.3))
       docus: 5.15.0(bc3b2808bbff09d64baecc2c5b9ef53e)
       jiti: 2.7.0
@@ -21873,7 +21873,7 @@ snapshots:
       '@nuxt/fonts': 1.2.0(@farmfe/core@1.7.11(@types/node@24.10.4)(supports-color@10.2.2))(@netlify/blobs@9.1.2)(@nuxt/schema@4.6.4(vite@8.3.8(@types/node@24.10.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)))(cac@7.1.1)(confbox@0.3.2)(db0@0.4.2)(dotenv@17.4.2)(esbuild@0.28.2)(giget@3.3.1)(ioredis@5.11.1(supports-color@10.2.2))(jiti@2.7.0)(lightningcss@1.33.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.141.0)(postcss@8.5.33)(rolldown@1.2.19)(rollup@4.68.8)(srvx@1.0.8)(vite@8.3.8(@types/node@24.10.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.113.0(cssnano@9.9.0(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.10.4))(svgo@4.1.0))
       '@nuxt/kit': 4.6.4(@nuxt/schema@4.6.4(vite@8.3.8(@types/node@24.10.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)))(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.141.0)(rolldown@1.2.19)(unplugin@3.7.0(@farmfe/core@1.7.11(@types/node@24.10.4)(supports-color@10.2.2))(esbuild@0.28.2)(rolldown@1.2.19)(rollup@4.68.8)(vite@8.3.8(@types/node@24.10.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.113.0(cssnano@9.9.0(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@24.10.4))(svgo@4.1.0)))
       '@uxfront/scene': 0.8.1
-      '@uxfront/ui': 0.10.3(vue@3.5.46(typescript@6.0.3))
+      '@uxfront/ui': 0.10.4(vue@3.5.46(typescript@6.0.3))
       nuxt: 4.6.4(2176e7d02e55fe9e23f9eb0e68390c0f)
       vue: 3.5.46(typescript@6.0.3)
     transitivePeerDependencies:
@@ -21943,7 +21943,7 @@ snapshots:
 
   '@uxfront/typescript-config@0.2.2': {}
 
-  '@uxfront/ui@0.10.3(vue@3.5.46(typescript@6.0.3))':
+  '@uxfront/ui@0.10.4(vue@3.5.46(typescript@6.0.3))':
     dependencies:
       '@uxfront/scene': 0.8.1
       vue: 3.5.46(typescript@6.0.3)
