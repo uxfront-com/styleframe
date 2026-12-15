@@ -1,6 +1,6 @@
 {
 	"name": "@styleframe/scanner",
-	"version": "3.2.3",
+	"version": "3.3.0",
 	"keywords": [
 		"css",
 		"scanner",
@@ -63,7 +63,7 @@
 	"devDependencies": {
 		"@styleframe/config-typescript": "workspace:^3.0.1",
 		"@styleframe/config-vite": "workspace:^3.1.1",
-		"@styleframe/core": "workspace:^3.8.0",
+		"@styleframe/core": "workspace:^3.8.2",
 		"@styleframe/license": "catalog:",
 		"@vitest/coverage-v8": "catalog:",
 		"typescript": "catalog:",
