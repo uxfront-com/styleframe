@@ -1,5 +1,11 @@
 # @styleframe/core
 
+## 3.8.2
+
+### Patch Changes
+
+- [#470](https://github.com/uxfront-com/styleframe/pull/470) [`46bab7a`](https://github.com/uxfront-com/styleframe/commit/46bab7a435b3d2a6457fca3d10542c1f2a6748d4) Thanks [@alexgrozav](https://github.com/alexgrozav)! - Add custom property utilities to the scanner. A class like `_--content-width:[40rem]` now sets `--content-width: 40rem`, with modifiers and `[@token]` values too, and `UTILITY_CLASS_PATTERN` and `createDynamicUtilities` pick it up with no config. `classNameToCssSelector` now escapes every printable ASCII character other than letters, digits, `-` and `_`, so a class like `_width:[@size.lg]` gets a valid selector. Every selector that was valid before stays the same. The `[@token]` form needs the `@styleframe/core` from the same release.
+
 ## 3.8.1
 
 ### Patch Changes

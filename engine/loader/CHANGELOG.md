@@ -1,5 +1,11 @@
 # @styleframe/loader
 
+## 3.1.0
+
+### Minor Changes
+
+- [#473](https://github.com/uxfront-com/styleframe/pull/473) [`2951d4e`](https://github.com/uxfront-com/styleframe/commit/2951d4e40bddb68181f36ba032d09eb8d2cac219) Thanks [@alexgrozav](https://github.com/alexgrozav)! - `styleframe build` now loads your `*.styleframe.ts` files into the config's instance, the same way the plugin does, so their recipes and selectors land in `index.css` and `index.ts`. Each file's `virtual:styleframe` import gives it the config's instance. `--include` and `--exclude` take a glob each, and a file that exports a name the config or another file exports stops the build with exit code 1. The `index.ts` that the loader's `build` writes now declares `styleframe()` too, so a project with no bundler plugin, like an Angular CLI app, can map `virtual:styleframe` to it in `paths` and type-check its extension files and components. The loader now exports `discoverStyleframeFiles` and `sortByLoadOrder`, which the plugin uses in place of its own copy. The new CLI needs `@styleframe/loader` 3.1 or later.
+
 ## 3.0.5
 
 ### Patch Changes
