@@ -20,6 +20,7 @@ import {
 import type { Options } from "./types";
 export type { Options } from "./types";
 import { registerRecipeUtilities } from "@styleframe/core";
+import { discoverStyleframeFiles, sortByLoadOrder } from "@styleframe/loader";
 
 import {
 	createDependencyGraph,
@@ -28,7 +29,6 @@ import {
 	isTrackedDependency,
 } from "./dependency-graph";
 import type { DependencyGraph } from "./dependency-graph";
-import { discoverStyleframeFiles, sortByLoadOrder } from "./discovery";
 import {
 	generateExtensionModule,
 	generateConsumerModule,

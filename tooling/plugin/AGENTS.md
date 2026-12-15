@@ -7,7 +7,7 @@ Unplugin-based build integration that brings Styleframe to modern bundlers. Tran
 - **Name:** `@styleframe/plugin`
 - **Type:** ES Module
 - **License:** MIT
-- **Dependencies:** `unplugin`, `jiti`, `tinyglobby`, `importree`, `consola`, `@styleframe/loader`, `@styleframe/scanner`, `@styleframe/transpiler`, `@styleframe/license`
+- **Dependencies:** `unplugin`, `jiti`, `importree`, `consola`, `@styleframe/loader`, `@styleframe/scanner`, `@styleframe/transpiler`, `@styleframe/license`
 - **Peer dependencies (all optional):** `vite`, `webpack`, `rollup`, `esbuild`, `@nuxt/kit`, `@nuxt/schema`, `@farmfe/core`
 
 ---
@@ -310,9 +310,8 @@ src/
 └── plugin/
     ├── index.ts                     # Plugin factory (unpluginFactory, unplugin)
     ├── types.ts                     # Options interface
-    ├── constants.ts                 # Virtual module IDs, defaults, ignore patterns
+    ├── constants.ts                 # Virtual module IDs and defaults
     ├── state.ts                     # PluginGlobalState, StyleframeFileInfo, findExportCollision, resetState
-    ├── discovery.ts                 # discoverStyleframeFiles, sortByLoadOrder
     ├── global-loader.ts             # createPersistentJiti, loadConfigFile, loadStyleframeFile, loadAllStyleframeFiles, reloadAll
     ├── scanner.ts                   # createPluginScanner, scanAndRegister, scanFileAndRegister, isContentFile
     ├── dependency-graph.ts          # createDependencyGraph, buildDependencyGraph, getFilesToInvalidate, isTrackedDependency
