@@ -139,6 +139,7 @@ describe("check", () => {
 		expect(await readdir(fixturesDir)).toEqual([
 			"clean.config.ts",
 			"composite",
+			"extensions",
 			"inspect",
 			"problems.config.ts",
 			"strict.config.ts",

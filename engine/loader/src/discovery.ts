@@ -2,7 +2,17 @@ import path from "node:path";
 
 import { glob } from "tinyglobby";
 
-import { DEFAULT_IGNORE_PATTERNS } from "./constants";
+const DEFAULT_INCLUDE_PATTERNS = ["**/*.styleframe.ts"];
+
+const DEFAULT_IGNORE_PATTERNS = [
+	"**/node_modules/**",
+	"**/.git/**",
+	"**/dist/**",
+	"**/build/**",
+	"**/.next/**",
+	"**/.nuxt/**",
+	"**/coverage/**",
+];
 
 export interface DiscoveryOptions {
 	/** Base directory for glob resolution */
@@ -17,7 +27,7 @@ export interface DiscoveryOptions {
  * Discover all *.styleframe.ts files in the project
  */
 export async function discoverStyleframeFiles(options: DiscoveryOptions): Promise<Array<string>> {
-	const patterns = options.include.length > 0 ? options.include : ["**/*.styleframe.ts"];
+	const patterns = options.include.length > 0 ? options.include : DEFAULT_INCLUDE_PATTERNS;
 
 	const files = await glob(patterns, {
 		cwd: options.cwd,

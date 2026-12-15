@@ -16,6 +16,8 @@ Runtime module loading and configuration management for the Styleframe CSS-in-Ty
 import {
   loadConfiguration,
   watchConfiguration,
+  discoverStyleframeFiles,
+  sortByLoadOrder,
   loadModule,
   loadExtensionModule,
   trackExports,
@@ -81,6 +83,22 @@ const { config, configFile, unwatch } = await watchConfiguration({
 await unwatch();
 ```
 
+### discoverStyleframeFiles(options)
+
+Find the `*.styleframe.ts` files under a folder, as absolute paths. The plugin and `styleframe build` both use it. `include` replaces the default `**/*.styleframe.ts` when it isn't empty, and `exclude` adds to the folders it always skips, like `node_modules`, `dist` and `build`.
+
+```ts
+const files = await discoverStyleframeFiles({
+  cwd: process.cwd(),
+  include: [],           // Globs to find (default: ["**/*.styleframe.ts"])
+  exclude: ["legacy/**"] // Globs to skip
+});
+```
+
+### sortByLoadOrder(files, strategy)
+
+Return a sorted copy of the files: `"alphabetical"`, or `"depth-first"`, which puts shallower files first.
+
 ### loadModule(filePath, options?)
 
 Load a TypeScript/JavaScript module, validate its default export as a `Styleframe` instance, and track recipe/selector exports.
@@ -119,7 +137,7 @@ const exports = trackExports(module);
 
 ### build(instance, options?)
 
-Transpile a `Styleframe` instance to CSS and write files to disk. Validates the license before building.
+Transpile a `Styleframe` instance to CSS and write files to disk. Validates the license before building. The `index.ts` it writes starts with a `styleframe()` declaration, so a project with no bundler plugin can map `virtual:styleframe` to it in `paths` and type-check its `*.styleframe.ts` files. The plugin serves the transpiler's output, which has no such declaration.
 
 ```ts
 await build(instance, {

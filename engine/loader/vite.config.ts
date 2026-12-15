@@ -18,6 +18,7 @@ export default createViteConfig("loader", __dirname, {
 				"@styleframe/license",
 				"chokidar",
 				"jiti",
+				"tinyglobby",
 			],
 		},
 	},

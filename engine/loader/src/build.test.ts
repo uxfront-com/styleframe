@@ -50,6 +50,35 @@ describe("build", () => {
 		expect(await readFile(path.join(outputDir, "nested/deep.css"), "utf8")).toBe(".b{color:blue}");
 	});
 
+	test("declares styleframe() at the top of index.ts, for a project that maps virtual:styleframe to it", async () => {
+		mockedTranspile.mockResolvedValue({
+			files: [{ name: "index.ts", content: 'export const title = ".title";' }],
+		} as never);
+
+		await build(styleframe(), { outputDir });
+
+		expect(await readFile(path.join(outputDir, "index.ts"), "utf8")).toBe(
+			`import type { Styleframe } from "@styleframe/core";
+
+export declare function styleframe(): Styleframe;
+
+export const title = ".title";`,
+		);
+	});
+
+	test("writes the declaration alone when index.ts is empty", async () => {
+		mockedTranspile.mockResolvedValue({ files: [{ name: "index.ts", content: "" }] } as never);
+
+		await build(styleframe(), { outputDir });
+
+		expect(await readFile(path.join(outputDir, "index.ts"), "utf8")).toBe(
+			`import type { Styleframe } from "@styleframe/core";
+
+export declare function styleframe(): Styleframe;
+`,
+		);
+	});
+
 	test("removes existing output when clean is true (default)", async () => {
 		const stalePath = path.join(outputDir, "stale.css");
 		await writeFile(stalePath, "stale");
