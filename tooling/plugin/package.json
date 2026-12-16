@@ -77,7 +77,7 @@
 		"unplugin": "^3.7.0"
 	},
 	"devDependencies": {
-		"@farmfe/core": "^1.7.11",
+		"@farmfe/core": "^2.0.1",
 		"@nuxt/kit": "catalog:nuxt",
 		"@nuxt/schema": "catalog:nuxt",
 		"@styleframe/config-typescript": "workspace:^",

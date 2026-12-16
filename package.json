@@ -43,7 +43,7 @@
 		"cleanup": "git clean -ffdx -e '.env.*'"
 	},
 	"devDependencies": {
-		"@changesets/changelog-github": "^1.0.1",
+		"@changesets/changelog-github": "^2.0.0",
 		"@changesets/cli": "^3.0.3",
 		"@styleframe/config-typescript": "workspace:^",
 		"@typescript/typescript6": "6.0.2",
