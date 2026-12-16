@@ -60,7 +60,7 @@ Initializes a new Styleframe project in the target directory.
 **Actions performed:**
 
 1. Creates `styleframe.config.ts` with a basic template (skips if exists)
-2. Adds includes for `styleframe.config.ts`, `*.styleframe.ts` and `.styleframe/**/*.d.ts` to the tsconfig that covers `src`, plus, in a Vue app, a `compilerOptions.paths` entry mapping `virtual:styleframe` → `./.styleframe/styleframe.d.ts`. That's the root `tsconfig.json`, or the first config it references when it only lists references (`files: []`), since an `include` there breaks `tsc -b` with `TS6306`. Creates `tsconfig.json` when there's none. Skips a Nuxt app, whose module adds the types to the config Nuxt generates
+2. Adds includes for `styleframe.config.ts`, `*.styleframe.ts` and `.styleframe/**/*.d.ts` to the tsconfig that covers `src`, plus, in a Vue app, a `compilerOptions.paths` entry mapping `virtual:styleframe` → `./.styleframe/styleframe.d.ts`. That's the root `tsconfig.json`, or the first config it references when it only lists references (an empty `files` or `include`), since an `include` there breaks `tsc -b` with `TS6306`. Creates `tsconfig.json` when there's none. Skips a Nuxt app, whose module adds the types to the config Nuxt generates
 3. Adds dependencies to `package.json`:
    - **devDependencies:** `styleframe`, `@styleframe/cli`, `@styleframe/core`, `@styleframe/loader`, `@styleframe/plugin`, `@styleframe/theme`, `@styleframe/transpiler`
    - **dependencies:** `@styleframe/runtime`

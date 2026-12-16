@@ -10,6 +10,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import initCommand from "./init";
 
 const VITE_GUIDE = "https://styleframe.dev/docs/getting-started/installation/manual/vite";
+const ASTRO_GUIDE = "https://styleframe.dev/docs/getting-started/installation/manual/astro";
 const CUSTOM_GUIDE = "https://styleframe.dev/docs/getting-started/installation/custom";
 const STYLEFRAME_INCLUDES = ["styleframe.config.ts", "*.styleframe.ts", ".styleframe/**/*.d.ts"];
 
@@ -172,7 +173,7 @@ describe("init", () => {
 		const says = await init();
 
 		expect(says).toContain("Styleframe isn't in your build yet");
-		expect(says).toContain(`${CUSTOM_GUIDE}#add-styleframe-to-astro`);
+		expect(says).toContain(ASTRO_GUIDE);
 		expect(says).not.toContain("Updated Astro config file.");
 	});
 

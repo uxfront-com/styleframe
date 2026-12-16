@@ -1,6 +1,6 @@
 import consola from "consola";
 
-import { DOCS_INSTALLATION_ASTRO_URL } from "../../constants";
+import { DOCS_MANUAL_INSTALLATION_ASTRO_URL } from "../../constants";
 import { addPluginToConfig } from "./config";
 import { reportConfigEdit } from "./report";
 
@@ -10,6 +10,6 @@ export async function initializeAstroFrameworkFile(file: string) {
 	reportConfigEdit(await addPluginToConfig(file, { key: "integrations", adapter: "astro" }), {
 		framework: "Astro",
 		file,
-		guideUrl: DOCS_INSTALLATION_ASTRO_URL,
+		guideUrl: DOCS_MANUAL_INSTALLATION_ASTRO_URL,
 	});
 }

@@ -4,6 +4,6 @@ export const DOCS_INSTALLATION_VITE_URL = `${DOCS_URL}/getting-started/installat
 export const DOCS_MANUAL_INSTALLATION_VITE_URL = `${DOCS_URL}/getting-started/installation/manual/vite`;
 export const DOCS_INSTALLATION_NUXT_URL = `${DOCS_URL}/getting-started/installation/nuxt`;
 export const DOCS_MANUAL_INSTALLATION_NUXT_URL = `${DOCS_URL}/getting-started/installation/manual/nuxt`;
+export const DOCS_MANUAL_INSTALLATION_ASTRO_URL = `${DOCS_URL}/getting-started/installation/manual/astro`;
 export const DOCS_INSTALLATION_CUSTOM_URL = `${DOCS_URL}/getting-started/installation/custom`;
-export const DOCS_INSTALLATION_ASTRO_URL = `${DOCS_INSTALLATION_CUSTOM_URL}#add-styleframe-to-astro`;
 export const DOCS_CONFIGURE_TYPESCRIPT_URL = `${DOCS_MANUAL_INSTALLATION_VITE_URL}#configure-typescript`;
