@@ -8,11 +8,12 @@ The test pipeline simulates a real user workflow:
 
 1. **Build** all Styleframe packages from source
 2. **Pack** them into `.tgz` tarballs (simulating npm publish)
-3. **Scaffold** a fresh Vue + TypeScript Vite project
-4. **Install** Styleframe from local tarballs, run `styleframe init`
-5. **Copy** fixture files (Vue pages, router, styleframe config) into the project
-6. **Build** the Vite project with the Styleframe plugin
-7. **Test** the built output with Playwright across Chromium, Firefox, and WebKit
+3. **Build** a new React, Vue, Qwik, Astro, Angular and Nuxt app after `styleframe init`
+4. **Scaffold** a fresh Vue + TypeScript Vite project
+5. **Install** Styleframe from local tarballs, run `styleframe init`
+6. **Copy** fixture files (Vue pages, router, styleframe config) into the project
+7. **Build** the Vite project with the Styleframe plugin
+8. **Test** the built output with Playwright across Chromium, Firefox, and WebKit
 
 ## Quick Start
 
@@ -51,6 +52,7 @@ testing/integration/
 │   ├── setup.ts             # One-time setup to .app/
 │   ├── update.ts            # Re-copy fixtures + rebuild .app/
 │   ├── commands.ts           # Shared pipeline commands
+│   ├── starters.ts           # Runs `styleframe init` in each framework's starter
 │   ├── constants.ts          # Default Vite config constant
 │   └── fixtures/
 │       ├── styleframe.config.ts  # Styleframe configuration

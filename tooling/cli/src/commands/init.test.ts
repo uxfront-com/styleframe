@@ -231,6 +231,7 @@ describe("init", () => {
 				`{ "files": [], "references": [{ "path": "./tsconfig.node.json" }] }`,
 			],
 			["it isn't valid", `{ "compilerOptions": `],
+			["it holds no object", `null`],
 		])("is left alone when %s, with a link, and init goes on", async (_, tsconfig) => {
 			await copyStarter("react-ts");
 			await write("tsconfig.json", tsconfig);

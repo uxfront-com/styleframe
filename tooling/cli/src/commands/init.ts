@@ -101,7 +101,7 @@ async function readTsConfig(file: string): Promise<{ text: string; config: TsCon
 	const errors: Array<ParseError> = [];
 	const config = parse(text, errors, { allowTrailingComma: true });
 
-	return errors.length === 0 ? { text, config } : undefined;
+	return errors.length === 0 && config ? { text, config } : undefined;
 }
 
 // What TypeScript includes when a config names no files of its own
@@ -175,7 +175,7 @@ export async function initializeTsConfig(cwd: string, options: TsConfigOptions) 
 	const tsconfig = await findAppTsConfig(cwd);
 	if (!tsconfig) {
 		consola.warn(
-			`Skipped the TypeScript setup, since no tsconfig that covers "src" was found. Add it by hand with these steps: ${DOCS_CONFIGURE_TYPESCRIPT_URL}`,
+			`Skipped the TypeScript setup: init found no tsconfig it can edit that covers "src". Add it by hand with these steps: ${DOCS_CONFIGURE_TYPESCRIPT_URL}`,
 		);
 		return;
 	}

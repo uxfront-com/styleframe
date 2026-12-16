@@ -19,7 +19,7 @@ This guide also covers the root workspace config (`package.json`, `pnpm-workspac
 
 ## CLI (`tooling/cli`) — citty-based
 
-- Commands: `init` (scaffold config, tsconfig includes, detect + wire Vite/Nuxt, install deps), `build`, `check` (find problems without writing files), `inspect` (list what a config registers), `dtcg export` / `dtcg import`, `figma export` / `figma import` (Figma-flavoured per-mode token files).
+- Commands: `init` (scaffold config, tsconfig includes, detect + wire Vite/Nuxt/Astro, install deps), `build`, `check` (find problems without writing files), `inspect` (list what a config registers), `dtcg export` / `dtcg import`, `figma export` / `figma import` (Figma-flavoured per-mode token files).
 - Error messages are UI: every failure path says what went wrong **and** what to do next. A stack trace reaching the user is a bug.
 - The CLI is the top-of-funnel (`pnpx styleframe init` is the first thing every new user runs) — treat init-flow regressions as P0.
 

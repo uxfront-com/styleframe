@@ -82,6 +82,15 @@ export const useExampleButtonRecipe = createUseRecipe('example-button', {
 useExampleButtonRecipe(s);
 ```
 
+A call can restyle a color the recipe has, or add its own. From TypeScript 5.4, `defaultVariants`, `match` and `filter` take the new name too, and a misspelled one is a type error:
+
+```ts
+useExampleButtonRecipe(s, {
+    variants: { color: { brand: { background: '@color.brand' } } },
+    defaultVariants: { color: 'brand' },
+});
+```
+
 ### Shorthand Utilities
 
 ```ts

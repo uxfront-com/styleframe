@@ -41,8 +41,8 @@ The CLI does four things:
 
 - It adds the `styleframe` packages to your `package.json`: seven as development dependencies, and `@styleframe/runtime` as a dependency.
 - It creates a `styleframe.config.ts` configuration file, unless you already have one.
-- It creates or updates `tsconfig.json` with the Styleframe includes.
-- It adds the Styleframe plugin to `vite.config.ts` or `nuxt.config.ts`, if your project has one.
+- It adds the Styleframe includes to your TypeScript config. Nuxt generates its own, so the CLI leaves a Nuxt app's alone.
+- It adds the Styleframe plugin to your Vite, Nuxt or Astro config file. In any other project, it links to the steps to set up the build by hand.
 
 Then import the generated CSS in your entry file:
 

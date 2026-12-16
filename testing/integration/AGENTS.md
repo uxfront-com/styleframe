@@ -18,11 +18,12 @@ The integration pipeline follows these steps:
 
 1. **Build all Styleframe packages** — runs `pnpm run build:nodocs` from the monorepo root
 2. **Pack to `.tgz` tarballs** — creates distributable archives of engine, tooling, and theme packages
-3. **Create a starter Vite project** — scaffolds a fresh Vue + TypeScript Vite app
-4. **Install Styleframe via CLI** — installs packages from local tarballs with `pnpm` overrides, runs `styleframe init`
-5. **Copy fixture configs** — copies `styleframe.config.ts`, `vite.config.ts`, and `src/` fixtures into the app
-6. **Build with Vite** — runs `npx vite build` to generate production assets with Styleframe CSS
-7. **Run Playwright tests** — validates browser-rendered computed styles against expected values
+3. **Build each framework's starter** — runs `styleframe init` in a new React, Vue, Qwik, Astro, Angular and Nuxt app, then the app's own build. CI's pipeline (`pnpm run start`) is the only one with this step
+4. **Create a starter Vite project** — scaffolds a fresh Vue + TypeScript Vite app
+5. **Install Styleframe via CLI** — installs packages from local tarballs with `pnpm` overrides, runs `styleframe init`
+6. **Copy fixture configs** — copies `styleframe.config.ts`, `vite.config.ts`, and `src/` fixtures into the app
+7. **Build with Vite** — runs `npx vite build` to generate production assets with Styleframe CSS
+8. **Run Playwright tests** — validates browser-rendered computed styles against expected values
 
 ---
 
@@ -34,6 +35,7 @@ src/
 ├── setup.ts         # One-time local dev setup (creates .app/ directory)
 ├── update.ts        # Re-syncs fixtures and rebuilds .app/ without full reinstall
 ├── commands.ts      # Shared pipeline utility functions
+├── starters.ts      # Runs `styleframe init` in each framework's starter, and builds the app
 ├── constants.ts     # Default Vite config constant
 ├── index.ts         # Barrel re-exports
 └── fixtures/        # Test app source files
@@ -258,7 +260,8 @@ expect(hasKeyframes).toBe(true);
 
 ## What catches people out
 
-- **A green run isn't evidence yet.** `src/commands.ts` checks the exit code of the package build only. It ignores the Vite build's and Playwright's, so `pnpm test:integration` exits 0 even when the fixture app fails to build or Playwright times out, and CI's `Integration Tests` job passes with it. Read the log for the Vite build's errors and Playwright's results instead.
+- **A failing starter fails the run.** `src/starters.ts` prints the command that failed and its output, and `pnpm test:integration` exits 1. The starters' creators are pinned and the dependencies in their templates aren't, so a broken release of one can fail it too, and so can npm being down.
+- **The rest of a green run isn't evidence yet.** `src/commands.ts` checks the exit code of the package build only. It ignores the Vite build's and Playwright's, so `pnpm test:integration` exits 0 even when the fixture app fails to build or Playwright times out, and CI's `Integration Tests` job passes with it. Read the log for the Vite build's errors and Playwright's results instead.
 - **Set `CI=1` before `test:e2e`.** Without it, Playwright reuses whatever already listens on port 4173 (`reuseExistingServer` in `playwright.config.ts`).
 - **Register the presets before any recipe.** Call `useModifiersPreset` and `useUtilitiesPreset` before the first recipe, or the build fails with `[styleframe] Utility "display" not found in registry`.
 
