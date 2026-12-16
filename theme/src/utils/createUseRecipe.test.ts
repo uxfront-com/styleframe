@@ -1,6 +1,7 @@
-import type { Styleframe } from "@styleframe/core";
+import type { Recipe, Styleframe } from "@styleframe/core";
 import { styleframe } from "@styleframe/core";
 
+import type { ApplyFilter, DeepPartial, FilterConfig, RecipeConfig } from "./createUseRecipe";
 import { createUseRecipe } from "./createUseRecipe";
 
 function registerUtilities(s: Styleframe) {
@@ -418,3 +419,120 @@ describe("createUseRecipe filter", () => {
 		});
 	});
 });
+
+describe("createUseRecipe new variant values", () => {
+	const useRecipe = createUseRecipe("test", {
+		variants: {
+			color: { primary: { background: "blue" }, error: { background: "red" } },
+			size: { sm: {}, md: {} },
+		},
+		defaultVariants: { color: "primary", size: "md" },
+	});
+
+	it("should merge a color the recipe doesn't define", () => {
+		const s = styleframe();
+		registerUtilities(s);
+		const recipe = useRecipe(s, {
+			variants: { color: { brand: { background: "tomato" } } },
+			defaultVariants: { color: "brand" },
+			compoundVariants: [{ match: { color: "brand", size: "sm" }, css: { background: "coral" } }],
+		});
+
+		expect(recipe.variants!.color).toEqual({
+			primary: { background: "blue" },
+			error: { background: "red" },
+			brand: { background: "tomato" },
+		});
+		expect(recipe.defaultVariants).toEqual({ color: "brand", size: "md" });
+		expect(recipe.compoundVariants).toEqual([
+			{ match: { color: "brand", size: "sm" }, css: { background: "coral" } },
+		]);
+	});
+
+	it("should restyle a color the recipe defines", () => {
+		const s = styleframe();
+		registerUtilities(s);
+		const recipe = useRecipe(s, {
+			variants: { color: { primary: { background: "green" } } },
+		});
+
+		expect(recipe.variants!.color).toEqual({
+			primary: { background: "green" },
+			error: { background: "red" },
+		});
+	});
+
+	it("should keep a new color that the filter names", () => {
+		const s = styleframe();
+		registerUtilities(s);
+		const recipe = useRecipe(s, {
+			variants: { color: { brand: { background: "tomato" } } },
+			filter: { color: ["brand"] },
+		});
+
+		expect(recipe.variants!.color).toEqual({ brand: { background: "tomato" } });
+	});
+});
+
+// Nothing calls the functions below. `pnpm typecheck` reads them: each call has
+// to compile, and an `@ts-expect-error` with no error under it fails.
+const useProbeRecipe = createUseRecipe("probe", {
+	variants: {
+		color: { primary: { background: "blue" }, error: { background: "red" } },
+		size: { sm: {}, md: {} },
+	},
+	defaultVariants: { color: "primary" },
+});
+const useBareRecipe = createUseRecipe("bare", { base: { display: "flex" } });
+const copy = {
+	color: { primary: { background: "blue" }, error: { background: "red" } },
+	size: { sm: {}, md: {} },
+	tone: { loud: {} },
+} as const;
+
+export function accepted(s: Styleframe, options?: Parameters<typeof useProbeRecipe>[1]) {
+	// A new color, in every option that takes one
+	useProbeRecipe(s, {
+		variants: { color: { brand: { background: "tomato" } } },
+		defaultVariants: { color: "brand" },
+		compoundVariants: [{ match: { color: "brand", size: "sm" }, css: { background: "coral" } }],
+		filter: { color: ["primary", "brand"] },
+	});
+	// A new value for a color the recipe has
+	useProbeRecipe(s, { variants: { color: { primary: { background: "green" } } } });
+	// The other ways to pass options
+	useProbeRecipe(s, { ...options, base: { display: "grid" } });
+	useProbeRecipe(s, { variants: copy });
+	useProbeRecipe<{ color: ["primary"] }>(s, { filter: { color: ["primary"] } });
+	useBareRecipe(s, { variants: { tone: { loud: {} } }, defaultVariants: { tone: "loud" } });
+}
+
+// Generic wrappers, where the recipe is still a type parameter
+type VariantsOf<C extends RecipeConfig> = NonNullable<C["variants"]>;
+export function wrap<N extends string, const C extends RecipeConfig>(name: N, config: C) {
+	const useRecipe = createUseRecipe(name, config);
+	return <F extends FilterConfig<VariantsOf<C>> = Record<never, never>>(
+		s: Styleframe,
+		options?: DeepPartial<RecipeConfig<VariantsOf<C>>> & { filter?: F },
+	): Recipe<N, ApplyFilter<VariantsOf<C>, F>> => useRecipe(s, options);
+}
+export function wrapPlain<N extends string, const C extends RecipeConfig>(name: N, config: C) {
+	const useRecipe = createUseRecipe(name, config);
+	return (s: Styleframe, options?: DeepPartial<RecipeConfig<VariantsOf<C>>>) =>
+		useRecipe(s, options);
+}
+
+export function refused(s: Styleframe) {
+	// @ts-expect-error beside `variants`
+	useProbeRecipe(s, { colour: { brand: {} } });
+	// @ts-expect-error alone inside `variants`
+	useProbeRecipe(s, { variants: { colour: { brand: {} } } });
+	useProbeRecipe(s, {
+		// @ts-expect-error beside `color` inside `variants`
+		variants: { color: { primary: { background: "blue" } }, colour: { brand: {} } },
+	});
+	// @ts-expect-error a misspelled color
+	useProbeRecipe(s, { defaultVariants: { color: "primray" } });
+	// @ts-expect-error a misspelled color in a match
+	useProbeRecipe(s, { compoundVariants: [{ match: { color: "primray" } }] });
+}

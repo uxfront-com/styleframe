@@ -39,6 +39,62 @@ export type ApplyFilter<V extends Record<string, Record<string, VariantDeclarati
 		: V[K];
 };
 
+/**
+ * A recipe's variants, with the values a call adds to the axes they have.
+ *
+ * `{ color: { primary } }` extended with `{ color: { brand } }` takes `primary`
+ * and `brand` as its colors.
+ */
+export type ExtendVariants<
+	Variants extends Record<string, Record<string, VariantDeclarationsBlock>>,
+	Added,
+> = {
+	[K in keyof Variants]: {
+		[V in keyof Variants[K] | AddedValues<Added, K>]: VariantDeclarationsBlock;
+	};
+};
+
+// A plain `string` key adds nothing: it would make every misspelling a value.
+type AddedValues<Added, Axis> = Axis extends keyof Added
+	? string extends keyof Added[Axis]
+		? never
+		: keyof Added[Axis] & string
+	: never;
+
+// TypeScript can't look inside a recipe that's still a type parameter, and only
+// matches this type with itself. That keeps generic wrappers of
+// `createUseRecipe` compiling.
+type PartialConfigOption<
+	Variants extends Record<string, Record<string, VariantDeclarationsBlock>>,
+	Key extends keyof RecipeConfig,
+> = DeepPartial<RecipeConfig<Variants>>[Key];
+
+/**
+ * The options of a composable made with `createUseRecipe`. `Added` holds the
+ * variant values the call adds, which `defaultVariants`, `match` and `filter`
+ * take too.
+ */
+export type RecipeOptions<
+	Variants extends Record<string, Record<string, VariantDeclarationsBlock>>,
+	Added,
+	F,
+> = {
+	base?: VariantDeclarationsBlock;
+	// The second half refuses an axis the recipe doesn't have, like `colour`.
+	variants?:
+		| ({ [K in keyof Added & keyof Variants]?: Added[K] } & {
+				[K in keyof Variants]?: { [V in keyof Variants[K]]?: VariantDeclarationsBlock };
+		  })
+		| PartialConfigOption<Variants, "variants">;
+	defaultVariants?:
+		| RecipeConfig<ExtendVariants<Variants, Added>>["defaultVariants"]
+		| PartialConfigOption<Variants, "defaultVariants">;
+	compoundVariants?:
+		| RecipeConfig<ExtendVariants<Variants, Added>>["compoundVariants"]
+		| PartialConfigOption<Variants, "compoundVariants">;
+	filter?: F;
+};
+
 function applyFilter(
 	config: RecipeConfig,
 	filter: Record<string, Array<string> | undefined>,
@@ -112,9 +168,14 @@ export function createUseRecipe<Name extends string, const Config extends Recipe
 ) {
 	type Variants = NonNullable<Config["variants"]>;
 
-	return function useRecipe<F extends FilterConfig<Variants> = {}>(
+	return function useRecipe<
+		F extends FilterConfig<ExtendVariants<Variants, Added>> = {},
+		Added extends {
+			[K in keyof Variants]?: Record<string, VariantDeclarationsBlock | undefined>;
+		} = {},
+	>(
 		s: Styleframe,
-		options?: DeepPartial<RecipeConfig<Variants>> & { filter?: F },
+		options?: RecipeOptions<Variants, Added, F>,
 	): Recipe<Name, ApplyFilter<Variants, F>> {
 		if (setup) {
 			setup(s);

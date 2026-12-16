@@ -1,7 +1,7 @@
 import type { Options } from "./plugin";
 import unplugin from "./plugin";
 
-export default (options: Options): any => ({
+export default (options?: Options): any => ({
 	name: "unplugin-starter",
 	hooks: {
 		"astro:config:setup": async (astro: any) => {

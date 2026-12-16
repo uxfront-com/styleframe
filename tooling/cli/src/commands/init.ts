@@ -3,10 +3,15 @@ import path from "node:path";
 
 import { defineCommand } from "citty";
 import consola from "consola";
+import type { JSONPath, ParseError } from "jsonc-parser";
+import { applyEdits, modify, parse } from "jsonc-parser";
 
-import { DOCS_INSTALLATION_CUSTOM_URL } from "../constants";
-import { fileExists, parseJsonc } from "../utils";
+import { DOCS_CONFIGURE_TYPESCRIPT_URL, DOCS_INSTALLATION_CUSTOM_URL } from "../constants";
+import { fileExists } from "../utils";
+import { initializeAstroFrameworkFile } from "./init/astro";
+import { findConfigFile } from "./init/config";
 import { initializeNuxtFrameworkFile } from "./init/nuxt";
+import { warnNotInBuild } from "./init/report";
 import { initializeViteFrameworkFile } from "./init/vite";
 
 const styleframeConfigTemplate = `import { styleframe } from "styleframe";
@@ -54,32 +59,17 @@ function buildTsconfigTemplate(options: TsConfigOptions) {
 	};
 }
 
-/**
- * Detects whether the project at `cwd` uses a type-checker that requires a
- * `compilerOptions.paths` entry for the `virtual:styleframe` virtual module.
- *
- * Currently this means Vue (`vue-tsc` won't resolve a bare-specifier ambient
- * `declare module` imported inside a `.vue` SFC). Detection checks for `vue` in
- * package.json dependencies and excludes Nuxt: the Nuxt module already injects
- * the mapping into Nuxt's generated tsconfig via `prepare:types`, and writing
- * `paths` into an `extends`-based root tsconfig would replace (not merge) Nuxt's
- * inherited aliases.
- */
-async function needsExplicitPaths(cwd: string): Promise<boolean> {
+async function readDependencies(cwd: string): Promise<Record<string, string>> {
 	const packageJsonPath = path.join(cwd, "package.json");
 	if (!(await fileExists(packageJsonPath))) {
-		return false;
+		return {};
 	}
 
 	try {
 		const packageJson = JSON.parse(await readFile(packageJsonPath, "utf8"));
-		const deps = {
-			...packageJson.dependencies,
-			...packageJson.devDependencies,
-		};
-		return "vue" in deps && !("nuxt" in deps);
+		return { ...packageJson.dependencies, ...packageJson.devDependencies };
 	} catch {
-		return false;
+		return {};
 	}
 }
 
@@ -94,61 +84,138 @@ export async function initializeConfigFile(cwd: string) {
 	}
 }
 
-/**
- * Merges the `virtual:styleframe` paths entry into `compilerOptions.paths`,
- * creating `compilerOptions`/`paths` if absent and preserving existing entries.
- * Returns true if the entry was added, false if it was already mapped (so a
- * user's own override is never clobbered).
- */
-function addStyleframePaths(config: Record<string, unknown>): boolean {
-	const compilerOptions = (config.compilerOptions ??= {}) as Record<string, unknown>;
-	const paths = (compilerOptions.paths ??= {}) as Record<string, unknown>;
+interface TsConfig {
+	compilerOptions?: { paths?: Record<string, Array<string>> };
+	files?: Array<string>;
+	include?: Array<string>;
+	references?: Array<{ path: string }>;
+}
 
-	if (VIRTUAL_STYLEFRAME_MODULE in paths) {
-		return false;
+/** Reads a tsconfig, or returns undefined when it's missing or isn't valid. */
+async function readTsConfig(file: string): Promise<{ text: string; config: TsConfig } | undefined> {
+	if (!(await fileExists(file))) {
+		return undefined;
 	}
 
-	paths[VIRTUAL_STYLEFRAME_MODULE] = [STYLEFRAME_TYPES_PATH];
-	return true;
+	const text = await readFile(file, "utf8");
+	const errors: Array<ParseError> = [];
+	const config = parse(text, errors, { allowTrailingComma: true });
+
+	return errors.length === 0 ? { text, config } : undefined;
+}
+
+// What TypeScript includes when a config names no files of its own
+const DEFAULT_INCLUDES = ["**/*"];
+
+function getIncludes({ include, files }: TsConfig): Array<string> {
+	return include ?? (files ? [] : DEFAULT_INCLUDES);
+}
+
+// `src`, `src/**/*.ts` or `**/*`, and not one kind of file in it, like `src/**/*.spec.ts`
+const SOURCE_INCLUDE_REGEX = /^(\.\/)?(src|\*\*|\.)(\/\*\*)?(\/\*(\.\w+)?)?\/?$/;
+
+/**
+ * The tsconfig that type-checks the app's source. A root config that only
+ * lists references checks no files itself, and adding some to it breaks
+ * `tsc -b`, so the app's own config is the first reference that covers `src`.
+ */
+async function findAppTsConfig(cwd: string) {
+	const rootFile = path.join(cwd, "tsconfig.json");
+	const root = await readTsConfig(rootFile);
+	if (!root?.config.references?.length || root.config.files?.length !== 0) {
+		return root && { ...root, file: rootFile };
+	}
+
+	for (const reference of root.config.references) {
+		const file = path.join(cwd, reference.path);
+		// The patterns `init` adds are relative to the project's root
+		if (path.dirname(file) !== path.dirname(rootFile)) {
+			continue;
+		}
+
+		const referenced = await readTsConfig(file);
+		if (
+			referenced &&
+			getIncludes(referenced.config).some((pattern) => SOURCE_INCLUDE_REGEX.test(pattern))
+		) {
+			return { ...referenced, file };
+		}
+	}
+
+	return undefined;
+}
+
+/** Sets a value in JSON with comments, and keeps the rest of the text as it is. */
+function setInJsonc(text: string, jsonPath: JSONPath, value: unknown): string {
+	const indent = /^[ \t]+/m.exec(text)?.[0] ?? "\t";
+	const isArrayInsertion = typeof jsonPath.at(-1) === "number";
+
+	return applyEdits(
+		text,
+		modify(text, jsonPath, value, {
+			isArrayInsertion,
+			formattingOptions: {
+				insertSpaces: !indent.startsWith("\t"),
+				tabSize: indent.length,
+				eol: text.includes("\r\n") ? "\r\n" : "\n",
+			},
+		}),
+	);
 }
 
 export async function initializeTsConfig(cwd: string, options: TsConfigOptions) {
-	const tsconfigPath = path.join(cwd, "tsconfig.json");
+	const rootFile = path.join(cwd, "tsconfig.json");
 
-	if (await fileExists(tsconfigPath)) {
-		const existingConfig = parseJsonc(await readFile(tsconfigPath, "utf8")) as Record<
-			string,
-			unknown
-		>;
-
-		const added: Array<string> = [];
-
-		// Type-checkers that cannot resolve a bare-specifier ambient module
-		// (e.g. vue-tsc inside .vue SFCs) need an explicit paths entry mapping
-		// `virtual:styleframe` to the generated declarations. The entry merges
-		// into the consumer's own paths and degrades gracefully until the types
-		// are generated. Other type-checkers resolve from the ambient shims.d.ts
-		// (added via the includes below), so no paths entry is needed.
-		if (options.paths && addStyleframePaths(existingConfig)) {
-			added.push(`paths "${VIRTUAL_STYLEFRAME_MODULE}"`);
-		}
-
-		// Add styleframe includes if not present
-		const includes = (existingConfig.include ??= []) as Array<string>;
-		for (const pattern of styleframeIncludes) {
-			if (!includes.includes(pattern)) {
-				includes.push(pattern);
-				added.push(`"${pattern}"`);
-			}
-		}
-
-		if (added.length > 0) {
-			await writeFile(tsconfigPath, JSON.stringify(existingConfig, null, "\t"));
-			consola.success(`Added ${added.join(", ")} to tsconfig.json.`);
-		}
-	} else {
-		await writeFile(tsconfigPath, JSON.stringify(buildTsconfigTemplate(options), null, "\t"));
+	if (!(await fileExists(rootFile))) {
+		await writeFile(rootFile, JSON.stringify(buildTsconfigTemplate(options), null, "\t"));
 		consola.success(`Created "tsconfig.json".`);
+		return;
+	}
+
+	const tsconfig = await findAppTsConfig(cwd);
+	if (!tsconfig) {
+		consola.warn(
+			`Skipped the TypeScript setup, since no tsconfig that covers "src" was found. Add it by hand with these steps: ${DOCS_CONFIGURE_TYPESCRIPT_URL}`,
+		);
+		return;
+	}
+
+	const { config, file } = tsconfig;
+	let { text } = tsconfig;
+	const added: Array<string> = [];
+
+	// Type-checkers that cannot resolve a bare-specifier ambient module
+	// (e.g. vue-tsc inside .vue SFCs) need an explicit paths entry mapping
+	// `virtual:styleframe` to the generated declarations. The entry merges
+	// into the consumer's own paths and degrades gracefully until the types
+	// are generated. Other type-checkers resolve from the ambient shims.d.ts
+	// (added via the includes below), so no paths entry is needed.
+	if (options.paths && !config.compilerOptions?.paths?.[VIRTUAL_STYLEFRAME_MODULE]) {
+		text = setInJsonc(
+			text,
+			["compilerOptions", "paths", VIRTUAL_STYLEFRAME_MODULE],
+			[STYLEFRAME_TYPES_PATH],
+		);
+		added.push(`paths "${VIRTUAL_STYLEFRAME_MODULE}"`);
+	}
+
+	// Add styleframe includes if not present
+	const includes = getIncludes(config);
+	const missingIncludes = styleframeIncludes.filter((pattern) => !includes.includes(pattern));
+	if (missingIncludes.length > 0) {
+		if (config.include) {
+			for (const [index, pattern] of missingIncludes.entries()) {
+				text = setInJsonc(text, ["include", includes.length + index], pattern);
+			}
+		} else {
+			text = setInJsonc(text, ["include"], [...includes, ...missingIncludes]);
+		}
+		added.push(...missingIncludes.map((pattern) => `"${pattern}"`));
+	}
+
+	if (added.length > 0) {
+		await writeFile(file, text);
+		consola.success(`Added ${added.join(", ")} to ${path.basename(file)}.`);
 	}
 }
 
@@ -178,16 +245,25 @@ export async function addPackageJsonDependencies(cwd: string) {
 }
 
 export async function initializeFrameworkFile(cwd: string) {
-	if (await fileExists(path.join(cwd, "vite.config.ts"))) {
-		await initializeViteFrameworkFile(cwd);
-	} else if (await fileExists(path.join(cwd, "nuxt.config.ts"))) {
+	// Nuxt and Astro run on Vite and don't read its config file, so theirs come first
+	if (await fileExists(path.join(cwd, "nuxt.config.ts"))) {
 		await initializeNuxtFrameworkFile(cwd);
-	} else {
-		consola.warn(
-			"No framework file detected. Read more about setting up styleframe manually.",
-			DOCS_INSTALLATION_CUSTOM_URL,
-		);
+		return;
 	}
+
+	const astroConfigFile = await findConfigFile(cwd, "astro");
+	if (astroConfigFile) {
+		await initializeAstroFrameworkFile(astroConfigFile);
+		return;
+	}
+
+	const viteConfigFile = await findConfigFile(cwd, "vite");
+	if (viteConfigFile) {
+		await initializeViteFrameworkFile(viteConfigFile);
+		return;
+	}
+
+	warnNotInBuild("init found no Vite, Nuxt or Astro config file", DOCS_INSTALLATION_CUSTOM_URL);
 }
 
 export default defineCommand({
@@ -211,9 +287,17 @@ export default defineCommand({
 		consola.info("Initializing...");
 
 		await initializeConfigFile(cwd);
-		await initializeTsConfig(cwd, {
-			paths: await needsExplicitPaths(cwd),
-		});
+
+		// Nuxt generates its own tsconfig, where Styleframe's module maps
+		// `virtual:styleframe`. An `include` in the root config would replace the
+		// generated one.
+		const dependencies = await readDependencies(cwd);
+		if (!("nuxt" in dependencies)) {
+			// `vue-tsc` won't resolve a bare-specifier ambient `declare module`
+			// imported inside a `.vue` file, so a Vue app needs the `paths` entry.
+			await initializeTsConfig(cwd, { paths: "vue" in dependencies });
+		}
+
 		await addPackageJsonDependencies(cwd);
 		await initializeFrameworkFile(cwd);
 	},
