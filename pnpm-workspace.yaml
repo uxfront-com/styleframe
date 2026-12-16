@@ -7,10 +7,10 @@ packages:
   - tooling/**
 
 catalog:
-  "@microsoft/api-extractor": ^7.60.1
-  "@playwright/test": ^1.65.1
+  "@microsoft/api-extractor": ^7.61.0
+  "@playwright/test": ^1.66.0
   "@styleframe/license": ^2.0.2
-  "@types/node": ^22.20.5
+  "@types/node": ^22.20.8
   "@uxfront/oxfmt-config": ^0.2.1
   "@uxfront/oxlint-config": ^0.2.0
   "@uxfront/typescript-config": ^0.2.2
@@ -24,20 +24,20 @@ catalog:
   importree: ^2.0.1
   jiti: ^2.7.0
   jsdom: ^29.1.1
-  lint-staged: ^17.6.2
+  lint-staged: ^17.7.0
   npm-run-all2: ^9.1.0
-  nuxt: ^4.6.4
-  oxfmt: ^0.80.0
-  oxlint: ^1.95.0
-  playwright: ^1.65.1
+  nuxt: ^4.7.1
+  oxfmt: ^0.82.0
+  oxlint: ^1.97.0
+  playwright: ^1.66.0
   scule: ^1.3.0
   tinyglobby: ^0.2.17
-  tsdown: ^0.23.7
-  tsx: ^4.23.15
-  turbo: ^2.11.13
+  tsdown: ^0.23.10
+  tsx: ^4.23.16
+  turbo: ^2.11.14
   typescript: ^7.0.2
   unplugin-dts: ^1.1.2
-  vite: ^8.3.8
+  vite: ^8.4.2
   vite-plugin-dts: ^5.1.2
   vite-plugin-node: ^8.0.0
   vitest: ^4.1.8
@@ -47,22 +47,22 @@ catalogs:
   # The docs app (apps/docs) runs on Open Components' setup, at its versions: Docus
   # on the UXFront layers. The other apps stay on `nuxt`, and share its `vue`.
   docs:
-    "@iconify-json/lucide": ^1.2.158
-    "@iconify-json/simple-icons": ^1.2.103
-    "@iconify-json/vscode-icons": ^1.2.100
-    "@nuxt/content": ^3.17.0
+    "@iconify-json/lucide": ^1.2.166
+    "@iconify-json/simple-icons": ^1.2.107
+    "@iconify-json/vscode-icons": ^1.2.106
+    "@nuxt/content": 3.17.0
     # @uxfront/layer-ui's range. Since layer-ui 0.2, @nuxt/fonts 1.x writes the
     # fonts to /_nuxt/fonts/, and the layer's critical-path plugin moves them
     # out of the head from there.
-    "@nuxt/fonts": ^1.2.0
-    "@nuxt/kit": ^4.6.4
+    "@nuxt/fonts": ^1.2.2
+    "@nuxt/kit": ^4.7.1
     "@uxfront/layer-docs": ^0.13.0
     "@uxfront/layer-ui": ^0.2.3
     "@uxfront/scene": ^0.8.1
     "@uxfront/site-checks": 0.1.2
     "@uxfront/ui": ^0.10.4
     "@vueuse/core": ^14.4.0
-    docus: ^5.15.0
+    docus: ^5.15.1
     # Nitro 2 runs h3 1, but Nuxt can find the docs server's h3 types through
     # pnpm's hoisting, which may pick the h3 2 of Docus's MCP toolkit and fail
     # the typecheck. The app's own h3 keeps both on 1.
@@ -70,9 +70,9 @@ catalogs:
     nuxt: ^4.5.2
     vue-router: ^5.3.1
   nuxt:
-    "@iconify-json/devicon": 1.2.84
+    "@iconify-json/devicon": 1.2.91
     "@iconify-json/lucide": 1.2.112
-    "@iconify-json/material-symbols": 1.2.101
+    "@iconify-json/material-symbols": 1.2.103
     "@iconify-json/mdi": 1.2.3
     "@iconify-json/simple-icons": 1.2.86
     "@iconify-json/vscode-icons": 1.2.57
@@ -81,40 +81,40 @@ catalogs:
     "@nuxt/fonts": 1.2.0
     "@nuxt/image": 1.11.0
     "@nuxt/kit": 4.6.4
-    "@nuxt/schema": 4.6.4
+    "@nuxt/schema": 4.7.1
     "@nuxt/scripts": 0.11.13
     "@nuxt/test-utils": 3.19.2
-    "@nuxt/ui": 4.13.1
-    "@nuxtjs/i18n": 10.6.0
-    "@nuxtjs/mdc": 0.23.4
+    "@nuxt/ui": 4.13.2
+    "@nuxtjs/i18n": 10.8.0
+    "@nuxtjs/mdc": 0.23.5
     "@nuxtjs/robots": 6.1.1
     "@nuxtjs/sitemap": 9.1.0
     "@nuxtjs/supabase": 2.1.0
-    "@supabase/supabase-js": ^2.119.2
+    "@supabase/supabase-js": ^2.120.0
     "@unhead/vue": 2.0.19
-    "@vitejs/plugin-vue": ^6.0.11
+    "@vitejs/plugin-vue": ^6.1.1
     "@vue/tsconfig": ^0.9.1
     "@vueuse/core": 14.3.0
     better-sqlite3: ^12.10.1
     c12: 3.3.4
 
-    exsolve: 1.2.0
-    git-url-parse: 16.1.0
+    exsolve: 1.3.1
+    git-url-parse: 16.1.1
     minimark: 0.2.0
     motion-v: 1.7.2
     nuxt: 4.6.4
     nuxt-llms: 0.3.2
     nuxt-og-image: 6.6.0
     pkg-types: 2.4.0
-    posthog-js: 1.454.0
+    posthog-js: 1.458.9
     tailwindcss: 4.3.5
     typescript: ^6.0.3
     ufo: 1.6.4
     unist-util-visit: 5.2.0
-    vite: ^8.3.8
-    vue: ^3.5.46
+    vite: ^8.4.2
+    vue: ^3.5.47
     vue-router: 4.5.1
-    vue-tsc: ^3.3.14
+    vue-tsc: ^3.4.1
 
 allowBuilds:
   "@parcel/watcher": true
