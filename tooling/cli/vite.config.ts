@@ -58,6 +58,7 @@ export default createViteConfig("cli", __dirname, {
 				"@styleframe/loader",
 				"citty",
 				"consola",
+				"jsonc-parser",
 				"magicast",
 				"jiti",
 			],

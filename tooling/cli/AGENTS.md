@@ -7,7 +7,7 @@ Command-line interface for initializing, building, and syncing Styleframe projec
 - **Name:** `@styleframe/cli`
 - **Binary:** `styleframe` (shebang: `#!/usr/bin/env node`)
 - **CLI framework:** `citty` for command parsing, `consola` for styled output
-- **Dependencies:** `citty`, `consola`, `magicast` (AST-based config file manipulation), `@styleframe/figma`
+- **Dependencies:** `citty`, `consola`, `magicast` (AST-based config file manipulation), `jsonc-parser` (tsconfig edits that keep comments), `@styleframe/figma`
 - **Peer dependency:** `@styleframe/loader` (configuration loading and transpilation)
 
 ---
@@ -18,7 +18,7 @@ Command-line interface for initializing, building, and syncing Styleframe projec
 src/
 ├── index.ts              # Main CLI entry, command registration, run()
 ├── constants.ts          # Documentation URLs
-├── utils.ts              # fileExists(), parseJsonc()
+├── utils.ts              # fileExists(), diagnostics formatting, resolveConfigFile()
 ├── extensions.ts         # Loads *.styleframe.ts files into the config's instance, for `build`
 ├── typecheck.ts          # Type-checks an entry with the project's TypeScript, for `check --typecheck`
 ├── vite-env.d.ts         # Vite type declarations
@@ -28,7 +28,10 @@ src/
     ├── check.ts          # Finds problems without writing files
     ├── inspect.ts        # Lists what a configuration registers
     ├── init/
+    │   ├── config.ts     # Adds `styleframe()` to a list in a config file, or says it can't
+    │   ├── report.ts     # What `init` says about a config file, and when there's no build
     │   ├── vite.ts       # Vite config file updates
+    │   ├── astro.ts      # Astro config file updates
     │   └── nuxt.ts       # Nuxt config file updates
     ├── dtcg/
     │   ├── index.ts      # DTCG parent command
@@ -57,19 +60,22 @@ Initializes a new Styleframe project in the target directory.
 **Actions performed:**
 
 1. Creates `styleframe.config.ts` with a basic template (skips if exists)
-2. Creates or updates `tsconfig.json` — adds a `compilerOptions.paths` entry mapping `virtual:styleframe` → `./.styleframe/styleframe.d.ts`, plus includes for `styleframe.config.ts`, `*.styleframe.ts`, `.styleframe/**/*.d.ts`
+2. Adds includes for `styleframe.config.ts`, `*.styleframe.ts` and `.styleframe/**/*.d.ts` to the tsconfig that covers `src`, plus, in a Vue app, a `compilerOptions.paths` entry mapping `virtual:styleframe` → `./.styleframe/styleframe.d.ts`. That's the root `tsconfig.json`, or the first config it references when it only lists references (an empty `files` or `include`), since an `include` there breaks `tsc -b` with `TS6306`. Creates `tsconfig.json` when there's none. Skips a Nuxt app, whose module adds the types to the config Nuxt generates
 3. Adds dependencies to `package.json`:
    - **devDependencies:** `styleframe`, `@styleframe/cli`, `@styleframe/core`, `@styleframe/loader`, `@styleframe/plugin`, `@styleframe/theme`, `@styleframe/transpiler`
    - **dependencies:** `@styleframe/runtime`
 4. Auto-detects and updates framework config:
-   - **Vite:** Adds `styleframe/plugin/vite` plugin to `vite.config.ts` via magicast
    - **Nuxt:** Adds `styleframe/plugin/nuxt` module to `nuxt.config.ts` via magicast
+   - **Astro:** Adds `styleframe/plugin/astro` to `integrations` in `astro.config.{ts,mts,js,mjs}`
+   - **Vite:** Adds `styleframe/plugin/vite` to `plugins` in `vite.config.{ts,mts,js,mjs}`. It comes last, since Nuxt and Astro don't read that file
 
 **Edge cases:**
 - Skips file creation if file already exists (logs a warning)
-- Merges tsconfig `paths`/`include` rather than overwriting (idempotent; never clobbers an existing `virtual:styleframe` mapping)
+- Merges tsconfig `paths`/`include` in place, and keeps comments (idempotent; never clobbers an existing `virtual:styleframe` mapping). A config with no `include` gets TypeScript's own default, `**/*`, beside them, so it still checks the whole app
+- Changes no tsconfig when none it can edit covers `src`, and links to the manual steps
+- Edits a config that's an object, a `const`, a `satisfies`, or a function with one `return`, with or without `defineConfig`. It leaves any other shape alone, and never reports an edit it didn't make (`init.test.ts` has the shapes)
 - Only adds missing dependencies to package.json
-- Warns with documentation URL if framework config is not found
+- Warns `Styleframe isn't in your build yet`, with a documentation URL, if the framework config is not found or can't be edited
 
 ---
 
@@ -166,7 +172,6 @@ All commands use citty's `defineCommand()` pattern with typed argument definitio
 | Function | Purpose |
 |----------|---------|
 | `fileExists(path)` | Async file existence check using `fs/promises` |
-| `parseJsonc(content)` | Parses JSON with comments — handles `//`, `/* */`, and trailing commas |
 
 ### Build System
 
@@ -192,7 +197,9 @@ s.variable("color--primary", "blue");
 export default s;
 ```
 
-### tsconfig.json Additions
+### TypeScript Config Additions
+
+The `paths` entry is for Vue apps only.
 
 ```json
 {

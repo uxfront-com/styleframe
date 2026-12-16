@@ -37,7 +37,7 @@ Builder agents grade their own work generously — that is a property of the spe
 - **Engine:** output-shape diff present for any generated-output change? Snapshots regenerated blindly (read the snapshot diff yourself)? Loader touched (covered mostly by the integration suite — demand explicit verification notes)? License watermark path intact? tsdown config changes → check `dist/` targets match `exports`/`bin`.
 - **Theme:** shared builder extended rather than copied? `&:after`-style registry keys (never `&::after`)? Custom-prop utility keys that `processRecipeUtilities` would reject? Tests colocated beside the source in `theme/src/`? Storybook run once so shims regenerated?
 - **Docs:** examples compile against current API (spot-check against `theme/` source)? Links resolve (flattened component routes, `/docs/theme/` prefix)? Framework-switcher variants present where usage differs? Sentence-initial inline code? (Docs are changeset-ignored — do not demand one.)
-- **Tooling:** which bundler adapters affected, and evidence the rest are not? HMR exercised on a live dev server? CLI failure paths produce actionable messages? Integration suite run for plugin/CLI changes, and its log read (its exit code is no evidence)?
+- **Tooling:** which bundler adapters affected, and evidence the rest are not? HMR exercised on a live dev server? CLI failure paths produce actionable messages? Integration suite run for plugin/CLI changes, and its log read (its exit code covers the starters only)?
 - **Apps:** styling via Styleframe (the dogfood rule — Tailwind/Nuxt-UI usage is legacy debt, must not grow)? Auth/license flows fail closed, unhappy paths stated as tested? Friction encountered → report filed, not worked around silently?
 
 ## Do not block on

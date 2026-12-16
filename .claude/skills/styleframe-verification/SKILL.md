@@ -39,7 +39,7 @@ Always paste the commands you ran and their outcomes in the PR. That is what "ve
 - **Storybook shims:** `apps/storybook/.styleframe/` type declarations regenerate only when Storybook actually runs (`pnpm storybook` dev or build) — **not** during typecheck. After adding or renaming a recipe, run Storybook once, or the storybook typecheck fails on stale virtual-module types.
 - **Tests are colocated:** each test sits next to its source as `<file>.test.ts` — not in a separate test root.
 - **engine/loader has only five unit-test files** — the integration suite covers the rest. Changes there need extra care and explicit verification notes.
-- **Integration suite is expensive:** it builds all packages, packs `.tgz` tarballs, scaffolds a fresh Vite+Vue app via `styleframe init`, runs a production build, and asserts browser-computed styles in Chromium, Firefox, and WebKit. Run it for plugin/CLI/loader/transpiler-output changes; do not run it for a docs typo. Read its log: its exit code is 0 even when the fixture app fails to build (`testing/integration/AGENTS.md`).
+- **Integration suite is expensive:** it builds all packages, packs `.tgz` tarballs, scaffolds a fresh Vite+Vue app via `styleframe init`, runs a production build, and asserts browser-computed styles in Chromium, Firefox, and WebKit. Run it for plugin/CLI/loader/transpiler-output changes; do not run it for a docs typo. It also builds six frameworks' starters after `styleframe init`, and exits 1 when one fails. Read its log for the rest: its exit code is 0 even when the fixture app fails to build (`testing/integration/AGENTS.md`).
 - **Generated directories:** never edit `dist/` or `.styleframe/`. If output looks wrong, fix the source and rebuild.
 
 ## CI gates

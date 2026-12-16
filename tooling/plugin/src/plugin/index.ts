@@ -4,7 +4,6 @@ import { consola } from "consola";
 import type { Jiti } from "jiti";
 import type { UnpluginFactory } from "unplugin";
 import { createUnplugin } from "unplugin";
-import { transformWithOxc } from "vite";
 
 import {
 	DEFAULT_ENTRY,
@@ -400,9 +399,12 @@ export const unpluginFactory: UnpluginFactory<Options | undefined> = (
 					id === RESOLVED_VIRTUAL_CONSUMER_ID;
 
 				if (isVirtualTsModule) {
-					const result = await transformWithOxc(code, id, {
-						lang: "ts",
-					});
+					// Loaded here, since the other bundlers run without Vite. Vite 8 is the first to export
+					// `transformWithOxc`, and the versions before it bundle esbuild.
+					const { transformWithEsbuild, transformWithOxc } = await import("vite");
+					const result = transformWithOxc
+						? await transformWithOxc(code, id, { lang: "ts" })
+						: await transformWithEsbuild(code, id, { loader: "ts" });
 					return {
 						code: result.code,
 						map: result.map ?? null,

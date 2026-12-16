@@ -38,9 +38,9 @@ bunx styleframe init && bun install
 The command above does four things:
 
 - It adds the `styleframe` packages to your `package.json`: seven as development dependencies, and `@styleframe/runtime` as a dependency.
-- It adds the `styleframe` plugin to `vite.config.ts` or `nuxt.config.ts`, if your project has one.
+- It adds the `styleframe` plugin to your Vite, Nuxt or Astro config file, and in any other project it links to the steps to set up the build by hand.
 - It creates a new `styleframe.config.ts` file, unless you already have one.
-- It creates or updates `tsconfig.json` with the Styleframe includes.
+- It adds the Styleframe includes to your TypeScript config, except in a Nuxt app, since Nuxt generates its own.
 
 ## Usage
 

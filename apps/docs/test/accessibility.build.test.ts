@@ -28,9 +28,11 @@ const HEADINGS = [
 	...AUDITED,
 	"docs/theme/design-tokens/fluid-design",
 	"docs/getting-started/installation/nuxt",
+	"docs/getting-started/installation/astro",
 	"docs/getting-started/installation/custom",
 	"docs/getting-started/installation/manual/vite",
 	"docs/getting-started/installation/manual/nuxt",
+	"docs/getting-started/installation/manual/astro",
 ];
 
 const read = (page: string) => readFileSync(join(OUTPUT, `${page}.html`), "utf8");

@@ -1189,6 +1189,9 @@ importers:
       consola:
         specifier: 'catalog:'
         version: 3.4.2
+      jsonc-parser:
+        specifier: ^3.3.1
+        version: 3.3.1
       magicast:
         specifier: ^0.5.5
         version: 0.5.5

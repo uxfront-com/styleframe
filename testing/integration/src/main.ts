@@ -12,6 +12,7 @@ import {
 	buildVite,
 	runPlaywright,
 } from "./commands";
+import { buildStarters } from "./starters";
 
 const __dirname = import.meta.filename;
 
@@ -33,34 +34,40 @@ const packageToTarballMap = createPackageTarballs(workspaceDir, {
 });
 
 /**
- * 3. Create starter vite package
+ * 3. Build each framework's starter after `styleframe init`
  */
 
 const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "styleframe-"));
+const failedStarters = buildStarters(tempDir, workspaceDir, packageToTarballMap);
+
+/**
+ * 4. Create starter vite package
+ */
+
 const viteStyleframeCLIOutputDir = createStarterVitePackage(tempDir);
 
 console.log("Starter Vite package created at:", viteStyleframeCLIOutputDir);
 
 /**
- * 4. Install styleframe using the CLI
+ * 5. Install styleframe using the CLI
  */
 
 installStyleframeUsingCLI(viteStyleframeCLIOutputDir, packageToTarballMap);
 
 /**
- * 5. Add styleframe config
+ * 6. Add styleframe config
  */
 
 addStyleframeConfig(packageDir, viteStyleframeCLIOutputDir);
 
 /**
- * 6. Build application
+ * 7. Build application
  */
 
 buildVite(viteStyleframeCLIOutputDir);
 
 /**
- * 7. Run playwright tests
+ * 8. Run playwright tests
  */
 
 runPlaywright(packageDir, viteStyleframeCLIOutputDir);
@@ -68,4 +75,9 @@ runPlaywright(packageDir, viteStyleframeCLIOutputDir);
 /**
  * Cleanup
  */
-cleanup([viteStyleframeCLIOutputDir]);
+cleanup([tempDir]);
+
+if (failedStarters.length > 0) {
+	console.error(`These starters fail after \`styleframe init\`: ${failedStarters.join(", ")}`);
+	process.exit(1);
+}

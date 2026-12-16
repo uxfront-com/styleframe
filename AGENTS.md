@@ -30,7 +30,7 @@ The workspace globs are `config/**`, `apps/**`, `engine/**`, `theme`, `testing/*
 | `apps/playground` | `@styleframe/playground` | The in-browser Styleframe editor | No | `apps/playground/dist` |
 | `apps/storybook` | `@styleframe/storybook` | Storybook 10 with Vue 3 | No | `apps/storybook/storybook-static` |
 | `tooling/plugin/playground` | `@styleframe/plugin-playground` | A playground for the plugin | No | Nothing |
-| `testing/integration` | `@styleframe/testing-integration` | The Playwright suite: packs the packages into a fresh Vite app and checks the styles in three browsers | No | Nothing |
+| `testing/integration` | `@styleframe/testing-integration` | Packs the packages, builds six frameworks' starters after `styleframe init`, then checks the styles of a Vite app in three browsers with Playwright | No | Nothing |
 | `testing/benchmark` | `@styleframe/testing-benchmark` | Utility output measured against Tailwind | No | Nothing |
 
 Outside the workspace: `.changeset/` holds the pending changesets, `.github/` the workflows and templates, and `.claude/` the area rules, the API references and the contributor guides listed in [Where to look next](#where-to-look-next).
@@ -46,7 +46,7 @@ NODE_ENV=production pnpm build && pnpm --filter @styleframe/docs test:build && p
 
 The gate is every job [`ci.yml`](./.github/workflows/ci.yml) runs on a pull request that your machine can run, in CI's order. It builds first, because typecheck and tests resolve the packages through their `dist/`. A few things stay with CI:
 
-- **Integration Tests** runs `pnpm test:integration` on a pull request only when `engine/` or `tooling/` changed. Its exit code is no evidence today: the suite exits 0 even when its fixture app fails to build or Playwright times out, so read its log ([`testing/integration/AGENTS.md`](./testing/integration/AGENTS.md)).
+- **Integration Tests** runs `pnpm test:integration` on a pull request only when `engine/` or `tooling/` changed. It exits 1 when a framework's starter doesn't build after `styleframe init`. For the rest, its exit code is no evidence today: the suite exits 0 even when its fixture app fails to build or Playwright times out, so read its log ([`testing/integration/AGENTS.md`](./testing/integration/AGENTS.md)).
 - **Unit Tests** uploads coverage to Codecov, which doesn't fail the job.
 - **Cloudflare Workers Builds** builds the docs (`styleframe`), the playground and Storybook for every pull request, each as a check of its own.
 - **Lighthouse** ([`lighthouse.yml`](./.github/workflows/lighthouse.yml)) audits the docs each night, and on pull requests only when that workflow changes.

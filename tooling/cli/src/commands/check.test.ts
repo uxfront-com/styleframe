@@ -140,6 +140,7 @@ describe("check", () => {
 			"clean.config.ts",
 			"composite",
 			"extensions",
+			"init",
 			"inspect",
 			"problems.config.ts",
 			"strict.config.ts",
