@@ -1,6 +1,6 @@
 {
 	"name": "@styleframe/cli",
-	"version": "4.3.0",
+	"version": "4.4.0",
 	"description": "A command-line interface for styleframe.",
 	"keywords": [
 		"cli",
@@ -64,7 +64,7 @@
 		"@styleframe/license": "catalog:",
 		"@styleframe/loader": "workspace:^3.1.0",
 		"@styleframe/runtime": "workspace:^3.2.3",
-		"@styleframe/theme": "workspace:^4.0.0",
+		"@styleframe/theme": "workspace:^4.1.0",
 		"@vitest/coverage-v8": "catalog:",
 		"tsx": "catalog:",
 		"typescript": "catalog:",
