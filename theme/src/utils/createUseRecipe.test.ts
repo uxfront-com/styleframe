@@ -1,4 +1,4 @@
-import type { Recipe, Styleframe } from "@styleframe/core";
+import type { Recipe, Styleframe, VariantDeclarationsBlock } from "@styleframe/core";
 import { styleframe } from "@styleframe/core";
 
 import type { ApplyFilter, DeepPartial, FilterConfig, RecipeConfig } from "./createUseRecipe";
@@ -522,7 +522,7 @@ export function wrapPlain<N extends string, const C extends RecipeConfig>(name: 
 		useRecipe(s, options);
 }
 
-export function refused(s: Styleframe) {
+export function refused(s: Styleframe, color: Record<string, VariantDeclarationsBlock>) {
 	// @ts-expect-error beside `variants`
 	useProbeRecipe(s, { colour: { brand: {} } });
 	// @ts-expect-error alone inside `variants`
@@ -533,6 +533,8 @@ export function refused(s: Styleframe) {
 	});
 	// @ts-expect-error a misspelled color
 	useProbeRecipe(s, { defaultVariants: { color: "primray" } });
+	// @ts-expect-error a misspelled color beside colors whose names TypeScript can't read
+	useProbeRecipe(s, { variants: { color }, defaultVariants: { color: "primray" } });
 	// @ts-expect-error a misspelled color in a match
 	useProbeRecipe(s, { compoundVariants: [{ match: { color: "primray" } }] });
 }

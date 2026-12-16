@@ -1,4 +1,4 @@
-import { cp, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
@@ -153,6 +153,19 @@ describe("init", () => {
 		expect(says).not.toContain("by hand");
 	});
 
+	it.each([
+		["astro", "astro.config.mjs"],
+		["nuxt", "nuxt.config.ts"],
+	] as const)("leaves the Vite config alone in an app that reads %s's", async (starter, file) => {
+		const viteConfig = `export default { plugins: [] };\n`;
+		await copyStarter(starter);
+		await write("vite.config.ts", viteConfig);
+		await init();
+
+		expect(await read(file)).toContain(`styleframe/plugin/${starter}`);
+		expect(await read("vite.config.ts")).toBe(viteConfig);
+	});
+
 	it("links to the Astro steps when it can't edit Astro's config", async () => {
 		await copyStarter("astro");
 		await write("astro.config.mjs", `export default makeConfig();\n`);
@@ -211,6 +224,87 @@ describe("init", () => {
 				"src",
 				...STYLEFRAME_INCLUDES,
 			]);
+		});
+
+		it("skips a referenced folder, whose config has its own paths, and init goes on", async () => {
+			await copyStarter("react-ts");
+			const nested = `{ "include": ["src"] }`;
+			await mkdir(path.join(cwd, "client"));
+			await write("client/tsconfig.json", nested);
+			const references = [
+				{ path: "./client" },
+				{ path: "./client/tsconfig.json" },
+				{ path: "./tsconfig.app.json" },
+			];
+			await write("tsconfig.json", JSON.stringify({ files: [], references }));
+			await init();
+
+			expect(await read("client/tsconfig.json")).toBe(nested);
+			expect((await readJsonc("tsconfig.app.json")).include).toContain("styleframe.config.ts");
+			expect(await read("package.json")).toContain(`"styleframe":`);
+			expect(await read("vite.config.ts")).toContain("styleframe()");
+		});
+
+		it.each([
+			["files", { files: ["src/main.ts"] }, STYLEFRAME_INCLUDES],
+			["an include", { include: ["src"] }, ["src", ...STYLEFRAME_INCLUDES]],
+			["every file", {}, ["**/*", ...STYLEFRAME_INCLUDES]],
+		])("gets the includes when it has references and %s of its own", async (_, own, include) => {
+			await copyStarter("react-ts");
+			await write(
+				"tsconfig.json",
+				JSON.stringify({ ...own, references: [{ path: "./tsconfig.app.json" }] }),
+			);
+			await init();
+
+			expect((await readJsonc("tsconfig.json")).include).toEqual(include);
+			expect((await readJsonc("tsconfig.app.json")).include).toEqual(["src"]);
+		});
+
+		it("is left alone when it lists references and an empty include", async () => {
+			await copyStarter("react-ts");
+			const root = `{ "include": [], "references": [{ "path": "./tsconfig.app.json" }] }`;
+			await write("tsconfig.json", root);
+			await init();
+
+			expect(await read("tsconfig.json")).toBe(root);
+			expect((await readJsonc("tsconfig.app.json")).include).toContain("styleframe.config.ts");
+		});
+
+		it("isn't the one edited after an older init added an include to it", async () => {
+			await copyStarter("react-ts");
+			const references = [{ path: "./tsconfig.app.json" }];
+			const root = JSON.stringify({ files: [], references, include: STYLEFRAME_INCLUDES });
+			await write("tsconfig.json", root);
+			await init();
+
+			expect(await read("tsconfig.json")).toBe(root);
+			expect((await readJsonc("tsconfig.app.json")).include).toContain("styleframe.config.ts");
+		});
+
+		it("gets the includes when its files list is empty and it has no references", async () => {
+			await write("tsconfig.json", `{ "files": [] }`);
+			await init();
+
+			expect((await readJsonc("tsconfig.json")).include).toEqual(STYLEFRAME_INCLUDES);
+		});
+
+		it("keeps its CRLF line endings", async () => {
+			await write("tsconfig.json", `{\r\n  "include": ["src"]\r\n}\r\n`);
+			await init();
+
+			const after = await read("tsconfig.json");
+			expect(after).toContain("styleframe.config.ts");
+			expect(after.replaceAll("\r\n", "")).not.toContain("\n");
+		});
+
+		it("keeps the mapping for `virtual:styleframe` it has", async () => {
+			const paths = { "virtual:styleframe": ["./mine.d.ts"] };
+			await write("package.json", JSON.stringify({ dependencies: starters["vue-ts"] }));
+			await write("tsconfig.json", JSON.stringify({ compilerOptions: { paths } }));
+			await init();
+
+			expect((await readJsonc("tsconfig.json")).compilerOptions.paths).toEqual(paths);
 		});
 
 		it("skips a referenced config for one kind of file in src", async () => {
@@ -322,6 +416,19 @@ describe("init", () => {
 			expect(says).toContain("Styleframe isn't in your build yet");
 			expect(says).toContain(VITE_GUIDE);
 			expect(says).not.toContain("Updated Vite config file.");
+		});
+
+		it("gets the plugin in the function's own variable, not one outside with its name", async () => {
+			const outer = `const config = { plugins: [] };`;
+			await write(
+				"vite.config.ts",
+				`${outer}\n${define(`() => {\n  const config = { plugins: [one()] };\n  return config;\n}`)}`,
+			);
+			await init();
+
+			const after = await read("vite.config.ts");
+			expect(after).toContain(outer);
+			expect(after).toContain("plugins: [one(), styleframe()]");
 		});
 
 		it("already has the plugin when a list it can't edit calls it", async () => {

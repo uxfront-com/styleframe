@@ -111,6 +111,11 @@ function getIncludes({ include, files }: TsConfig): Array<string> {
 	return include ?? (files ? [] : DEFAULT_INCLUDES);
 }
 
+// An earlier `init` added an `include` beside `"files": []`, so that list decides first
+function listsOnlyReferences({ files, include, references }: TsConfig): boolean {
+	return Boolean(references?.length) && (files ?? include)?.length === 0;
+}
+
 // `src`, `src/**/*.ts` or `**/*`, and not one kind of file in it, like `src/**/*.spec.ts`
 const SOURCE_INCLUDE_REGEX = /^(\.\/)?(src|\*\*|\.)(\/\*\*)?(\/\*(\.\w+)?)?\/?$/;
 
@@ -122,12 +127,17 @@ const SOURCE_INCLUDE_REGEX = /^(\.\/)?(src|\*\*|\.)(\/\*\*)?(\/\*(\.\w+)?)?\/?$/
 async function findAppTsConfig(cwd: string) {
 	const rootFile = path.join(cwd, "tsconfig.json");
 	const root = await readTsConfig(rootFile);
-	if (!root?.config.references?.length || root.config.files?.length !== 0) {
+	if (!root || !listsOnlyReferences(root.config)) {
 		return root && { ...root, file: rootFile };
 	}
 
-	for (const reference of root.config.references) {
-		const file = path.join(cwd, reference.path);
+	for (const reference of root.config.references ?? []) {
+		// A reference that isn't to a `.json` file names the folder of a tsconfig
+		const file = path.join(
+			cwd,
+			reference.path,
+			reference.path.endsWith(".json") ? "" : "tsconfig.json",
+		);
 		// The patterns `init` adds are relative to the project's root
 		if (path.dirname(file) !== path.dirname(rootFile)) {
 			continue;
@@ -157,7 +167,6 @@ function setInJsonc(text: string, jsonPath: JSONPath, value: unknown): string {
 			formattingOptions: {
 				insertSpaces: !indent.startsWith("\t"),
 				tabSize: indent.length,
-				eol: text.includes("\r\n") ? "\r\n" : "\n",
 			},
 		}),
 	);
