@@ -1,6 +1,6 @@
 {
 	"name": "@styleframe/loader",
-	"version": "3.1.0",
+	"version": "3.1.1",
 	"keywords": [
 		"config-loader",
 		"design-tokens",
@@ -56,10 +56,10 @@
 	},
 	"devDependencies": {
 		"@styleframe/config-typescript": "workspace:^3.0.1",
-		"@styleframe/config-vite": "workspace:^3.1.1",
-		"@styleframe/core": "workspace:^3.8.2",
+		"@styleframe/config-vite": "workspace:^3.1.4",
+		"@styleframe/core": "workspace:^3.8.3",
 		"@styleframe/license": "catalog:",
-		"@styleframe/transpiler": "workspace:^3.5.1",
+		"@styleframe/transpiler": "workspace:^3.5.2",
 		"@vitest/coverage-v8": "catalog:",
 		"tsx": "catalog:",
 		"typescript": "catalog:",
