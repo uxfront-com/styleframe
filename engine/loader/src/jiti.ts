@@ -1,9 +1,10 @@
 import path from "node:path";
 
 import { createJiti } from "jiti";
-import type { Jiti, JitiOptions } from "jiti";
 
-export type { Jiti, JitiOptions };
+// `jiti`'s CommonJS types export only `createJiti`, so its other types come from there
+export type Jiti = ReturnType<typeof createJiti>;
+export type JitiOptions = NonNullable<Parameters<typeof createJiti>[1]>;
 
 /**
  * Creates a shared jiti instance with module caching enabled.

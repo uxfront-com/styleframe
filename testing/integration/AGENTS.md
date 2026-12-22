@@ -36,11 +36,13 @@ src/
 ├── update.ts        # Re-syncs fixtures and rebuilds .app/ without full reinstall
 ├── commands.ts      # Shared pipeline utility functions
 ├── starters.ts      # Runs `styleframe init` in each framework's starter, and builds the app
+├── types.ts         # Checks that the packed packages' types resolve outside the workspace
 ├── constants.ts     # Default Vite config constant
 ├── index.ts         # Barrel re-exports
 └── fixtures/        # Test app source files
     ├── styleframe.config.ts   # Styleframe config exercising all major features
     ├── vite.config.ts         # Vite config with Styleframe plugin
+    ├── types/                 # What `types.ts` imports from the packages
     └── src/
         ├── main.ts            # Vue app entry (imports virtual Styleframe CSS)
         ├── App.vue            # Root component with <router-view />
@@ -69,9 +71,21 @@ tests/
 | `pnpm run start` | Full CI pipeline: setup in temp dir → test → cleanup |
 | `pnpm run setup` | One-time local `.app/` setup |
 | `pnpm run update` | Re-copy fixtures and rebuild `.app/` |
+| `pnpm run check:types` | Check the published types of the built packages |
 | `pnpm run dev` | Watch mode Vite build |
 | `pnpm run build` | Typecheck and build |
 | `pnpm run test:e2e` | Run Playwright tests against built `.app/` |
+
+---
+
+## Published types (`src/types.ts`)
+
+`pnpm run check:types` packs the packages as they're built, so run `pnpm build:nodocs` first. It installs the tarballs with npm in a project in the system's temp folder, runs every check there, prints a line for each and exits 1 if any fails:
+
+- **TypeScript** checks the files in `src/fixtures/types/` as ES modules and as CommonJS, under `moduleResolution: "nodenext"`, `"node16"` and `"bundler"`, with `skipLibCheck: false`. An import whose type is `any` fails too. Only `node16` sees a `.d.cts` file that imports a `.mjs` one. It leaves out the loader from CommonJS, since `jiti`'s own types fail there.
+- **`attw`** ([Are The Types Wrong](https://github.com/arethetypeswrong/arethetypeswrong.github.io)) checks the `core`, `loader`, `runtime`, `theme` and `transpiler` tarballs, with no rule ignored.
+
+CI runs it as the `Published Types` job. For a new package, add its name to `PACKAGES` and `IMPORTED_PACKAGES` in `src/types.ts`, and an import to `src/fixtures/types/index.ts`.
 
 ---
 

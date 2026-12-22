@@ -71,7 +71,7 @@ Shared Vite build configuration and Vitest test setup for all Styleframe library
 
 **Package:** `@styleframe/config-vite`
 **Exports:** `createViteConfig` function
-**Peer dependencies:** `vite`, `vitest`, `@vitest/coverage-v8`, `vite-plugin-dts`
+**Peer dependencies:** `vite`, `vitest`, `@vitest/coverage-v8`, `unplugin-dts`
 
 ### Usage
 
@@ -118,11 +118,13 @@ Creates a Vite configuration object with library build mode and Vitest test sett
 |---------|-------|
 | Build entry | `src/index.ts` (relative to `cwd`) |
 | Build output name | Uses `name` parameter |
-| Plugins | `vite-plugin-dts` with `rollupTypes: true` (bundles `.d.ts` output) |
+| Plugins | `unplugin-dts`, which writes one `.d.ts` for each source file, then `dualDeclarations()` |
 | Test file pattern | `src/**/*.test.{ts,tsx}` |
 | Test reporter | `verbose` |
 | Coverage provider | `v8` |
 | Test globals | `true` (no need to import `describe`, `it`, `expect`) |
+
+**Declarations:** `dualDeclarations()` writes each `.d.ts` as `.d.mts` and `.d.cts` too, and adds the extension each kind needs to its relative specifiers: `.js`, `.mjs` or `.cjs`. Without them, `node16` and `nodenext` projects can't resolve the types, so write source imports without an extension and leave it to the build. A relative specifier that names no declaration fails the build, and only warns in watch mode. [`check:types`](../testing/integration/AGENTS.md) checks the result.
 
 **Override behavior:**
 - `options.plugins` are appended to the default plugins array (dts plugin is always included).
@@ -145,4 +147,4 @@ Creates a Vite configuration object with library build mode and Vitest test sett
 - Defining custom Vite build configurations from scratch instead of using `createViteConfig`.
 - Removing or weakening strict TypeScript settings in package-level overrides.
 - Placing test files outside `src/` — they won't be picked up by the default Vitest include pattern.
-- Adding `vite-plugin-dts` manually in overrides — it's already included by default.
+- Adding `unplugin-dts` manually in overrides — it's already included by default.

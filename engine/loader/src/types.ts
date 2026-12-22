@@ -1,5 +1,6 @@
 import type { Styleframe } from "@styleframe/core";
-import type { Jiti } from "jiti";
+
+import type { Jiti } from "./jiti";
 
 /**
  * Export information for a recipe or selector

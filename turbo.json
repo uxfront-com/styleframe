@@ -4,7 +4,14 @@
 	"tasks": {
 		"build": {
 			"cache": true,
-			"inputs": ["src/**", "content/**", "vite.config.ts", "tsdown.config.ts", "package.json"],
+			"inputs": [
+				"src/**",
+				"content/**",
+				"vite.config.ts",
+				"tsdown.config.ts",
+				"package.json",
+				"$TURBO_ROOT$/config/vite/vite.config.js"
+			],
 			"outputs": ["theme/**", "dist/**", ".output/**", ".nuxt/**", "storybook-static/**"],
 			"dependsOn": ["^build"]
 		},

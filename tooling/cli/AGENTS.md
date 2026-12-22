@@ -177,7 +177,7 @@ All commands use citty's `defineCommand()` pattern with typed argument definitio
 
 - **Tool:** Vite with `vite-plugin-node`
 - **Exports:** ESM (`.js`) and CommonJS (`.cjs`)
-- **Types:** Generated with `vite-plugin-dts`
+- **Types:** Generated with `unplugin-dts`
 - **Version:** `vite.config.ts` defines `__CLI_VERSION__` from `package.json` at build time
 - **Dev:** `pnpm run dev` (watch mode)
 
