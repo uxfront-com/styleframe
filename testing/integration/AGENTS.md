@@ -42,7 +42,7 @@ src/
 └── fixtures/        # Test app source files
     ├── styleframe.config.ts   # Styleframe config exercising all major features
     ├── vite.config.ts         # Vite config with Styleframe plugin
-    ├── types/index.ts         # What `types.ts` imports from the packages
+    ├── types/                 # What `types.ts` imports from the packages
     └── src/
         ├── main.ts            # Vue app entry (imports virtual Styleframe CSS)
         ├── App.vue            # Root component with <router-view />
@@ -82,10 +82,10 @@ tests/
 
 `pnpm run check:types` packs the packages as they're built, so run `pnpm build:nodocs` first. It installs the tarballs with npm in a project in the system's temp folder, runs every check there, prints a line for each and exits 1 if any fails:
 
-- **TypeScript** checks `src/fixtures/types/index.ts` as an ES module and as CommonJS, under `moduleResolution: "nodenext"` and then `"bundler"`, with `skipLibCheck: false`. An import whose type is `any` fails too.
+- **TypeScript** checks the files in `src/fixtures/types/` as ES modules and as CommonJS, under `moduleResolution: "nodenext"`, `"node16"` and `"bundler"`, with `skipLibCheck: false`. An import whose type is `any` fails too. Only `node16` sees a `.d.cts` file that imports a `.mjs` one. It leaves out the loader from CommonJS, since `jiti`'s own types fail there.
 - **`attw`** ([Are The Types Wrong](https://github.com/arethetypeswrong/arethetypeswrong.github.io)) checks the `core`, `loader`, `runtime`, `theme` and `transpiler` tarballs, with no rule ignored.
 
-CI runs it as the `Published Types` job. For a new package, add its name to `PACKAGES` and `IMPORTED_PACKAGES` in `src/types.ts`, and an import to the fixture.
+CI runs it as the `Published Types` job. For a new package, add its name to `PACKAGES` and `IMPORTED_PACKAGES` in `src/types.ts`, and an import to `src/fixtures/types/index.ts`.
 
 ---
 

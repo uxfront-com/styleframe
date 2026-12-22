@@ -24,7 +24,7 @@ const PACKAGES = [
 	"@styleframe/transpiler",
 ];
 
-/** What `src/fixtures/types/index.ts` imports */
+/** What `src/fixtures/types` imports */
 const IMPORTED_PACKAGES = [
 	"styleframe",
 	"@styleframe/core",
@@ -83,15 +83,21 @@ function createConsumer(appDir: string, packageToTarballMap: Record<string, stri
 			name: "types-consumer",
 			private: true,
 			type: "module",
-			dependencies: Object.fromEntries(IMPORTED_PACKAGES.map((name) => [name, "*"])),
-			devDependencies: TOOLS,
+			// npm skips `devDependencies` under `NODE_ENV=production`
+			dependencies: {
+				...Object.fromEntries(IMPORTED_PACKAGES.map((name) => [name, "*"])),
+				...TOOLS,
+			},
 		}),
 	);
 	useTarballs(appDir, packageToTarballMap);
 
-	const fixture = path.join(packageDir, "src/fixtures/types/index.ts");
-	fs.copyFileSync(fixture, path.join(appDir, "import.ts"));
-	fs.copyFileSync(fixture, path.join(appDir, "require.cts"));
+	for (const name of ["index", "loader"]) {
+		const fixture = path.join(packageDir, `src/fixtures/types/${name}.ts`);
+		// The project is an ES module, so `.ts` files import, and `.cts` files require
+		fs.copyFileSync(fixture, path.join(appDir, `${name}.ts`));
+		fs.copyFileSync(fixture, path.join(appDir, `${name}.cts`));
+	}
 
 	run("npm install --no-audit --no-fund", appDir);
 }
@@ -100,12 +106,20 @@ function createChecks(packageToTarballMap: Record<string, string>): Array<Check>
 	return [
 		{
 			name: "The types resolve under `nodenext`",
-			command: `npx tsc ${TSC_FLAGS} --module nodenext --moduleResolution nodenext import.ts require.cts`,
+			command: `npx tsc ${TSC_FLAGS} --module nodenext --moduleResolution nodenext index.ts index.cts loader.ts loader.cts`,
+			summarize: summarizeTsc,
+		},
+		{
+			// Unlike `nodenext`, `node16` doesn't let CommonJS import an ES module, so it fails on a
+			// `.d.cts` file that imports a `.mjs` one. It fails on `jiti`'s own CommonJS types for that
+			// reason too, so `loader.cts` stays out.
+			name: "The types resolve under `node16`",
+			command: `npx tsc ${TSC_FLAGS} --module node16 --moduleResolution node16 index.ts index.cts loader.ts`,
 			summarize: summarizeTsc,
 		},
 		{
 			name: "The types resolve under `bundler`",
-			command: `npx tsc ${TSC_FLAGS} --module esnext --moduleResolution bundler import.ts require.cts`,
+			command: `npx tsc ${TSC_FLAGS} --module esnext --moduleResolution bundler index.ts index.cts loader.ts loader.cts`,
 			summarize: summarizeTsc,
 		},
 		// JSON, since attw's other formats can run for over a minute on a package with many problems

@@ -1,6 +1,5 @@
 import type { Styleframe } from "@styleframe/core";
 import { createCssFunction, styleframe as coreStyleframe } from "@styleframe/core";
-import { loadConfiguration } from "@styleframe/loader";
 import { createRecipe } from "@styleframe/runtime";
 import { quickScan } from "@styleframe/scanner";
 import { createScanner as createNodeScanner } from "@styleframe/scanner/node";
@@ -17,7 +16,6 @@ function typed<T>(value: IsAny<T> extends true ? never : T): void {
 
 typed<typeof coreStyleframe>(coreStyleframe);
 typed<typeof createCssFunction>(createCssFunction);
-typed<typeof loadConfiguration>(loadConfiguration);
 typed<typeof createRecipe>(createRecipe);
 typed<typeof quickScan>(quickScan);
 typed<typeof createNodeScanner>(createNodeScanner);
