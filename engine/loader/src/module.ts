@@ -4,6 +4,7 @@ import type { Styleframe } from "@styleframe/core";
 import { isRecipe, isSelector, isStyleframe } from "@styleframe/core";
 import { createJiti } from "jiti";
 
+import type { Jiti } from "./jiti";
 import type {
 	ExportInfo,
 	LoadExtensionModuleResult,
@@ -17,7 +18,7 @@ import type {
  * @param basePath - Directory to resolve imports from
  * @param alias - Optional alias configuration for virtual modules
  */
-export function createLoader(basePath: string, alias?: Record<string, string>) {
+export function createLoader(basePath: string, alias?: Record<string, string>): Jiti {
 	return createJiti(basePath, {
 		fsCache: false,
 		moduleCache: false,

@@ -32,6 +32,7 @@ This guide also covers the root workspace config (`package.json`, `pnpm-workspac
 
 - tsdown-built packages need `fixedExtension: false` or output silently flips `.js`→`.mjs` / `.d.ts`→`.d.mts`, breaking `bin` and `exports` targets.
 - `platform: "node"` entries default to `.mjs` — same failure. After any build-config change: build, then verify every `package.json` `exports`/`bin` path exists in `dist/`.
+- Relative specifiers in published declarations need extensions, or `node16` and `nodenext` projects can't resolve the types. `dualDeclarations()` in `config/vite/vite.config.js` adds them, and `pnpm --filter @styleframe/testing-integration check:types` proves it on the packed tarballs.
 - Known gap (verified 2026-07-11): `@styleframe/plugin` exports a `bun` adapter, but the `styleframe` barrel does not re-export it (`engine/styleframe/src/plugin/` has no `bun.ts`, no `./plugin/bun` export) — so the sanctioned import path `styleframe/plugin/bun` fails. When adding any adapter, wire it through **both** packages.
 
 ## Release train
