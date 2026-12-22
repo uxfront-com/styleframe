@@ -35,7 +35,7 @@ catalog:
   tsdown: ^0.23.7
   tsx: ^4.23.15
   turbo: ^2.11.13
-  typescript: ^7.0.2
+  typescript: ^7.1.2
   unplugin-dts: ^1.1.2
   vite: ^8.3.8
   vite-plugin-dts: ^5.1.2
