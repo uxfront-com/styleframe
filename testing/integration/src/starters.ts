@@ -77,7 +77,7 @@ const ENV = {
 };
 
 /** Runs a command, and throws with its output when it fails. */
-function run(command: string, cwd: string): string {
+export function run(command: string, cwd: string): string {
 	const { code, stdout, stderr } = shell.exec(command, { cwd, env: ENV, silent: true });
 	const output = `${stdout}${stderr}`;
 	if (code !== 0) {
@@ -87,7 +87,7 @@ function run(command: string, cwd: string): string {
 }
 
 /** Points the Styleframe packages that `init` added, and the ones those need, to the tarballs. */
-function useTarballs(appDir: string, packageToTarballMap: Record<string, string>) {
+export function useTarballs(appDir: string, packageToTarballMap: Record<string, string>) {
 	const packageJSONFile = path.join(appDir, "package.json");
 	const packageJSON = JSON.parse(fs.readFileSync(packageJSONFile, "utf8"));
 	packageJSON.overrides ||= {};

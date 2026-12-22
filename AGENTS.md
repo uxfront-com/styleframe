@@ -41,7 +41,7 @@ Run every command from the repository's root. Node 22 or later is required (`eng
 
 ```bash
 pnpm install --frozen-lockfile   # also sets up the pre-commit hook
-NODE_ENV=production pnpm build && pnpm --filter @styleframe/docs test:build && pnpm --filter @styleframe/docs check:seo && pnpm lint && pnpm format:check && pnpm typecheck && pnpm test   # the gate
+NODE_ENV=production pnpm build && pnpm --filter @styleframe/testing-integration check:types && pnpm --filter @styleframe/docs test:build && pnpm --filter @styleframe/docs check:seo && pnpm lint && pnpm format:check && pnpm typecheck && pnpm test   # the gate
 ```
 
 The gate is every job [`ci.yml`](./.github/workflows/ci.yml) runs on a pull request that your machine can run, in CI's order. It builds first, because typecheck and tests resolve the packages through their `dist/`. A few things stay with CI:
@@ -61,6 +61,7 @@ pnpm --filter @styleframe/theme exec vitest run src/utilities   # a few files, o
 pnpm exec oxlint <files> && pnpm exec oxfmt --check <files>     # the files you touched
 pnpm format                                                     # rewrites the formatting in place
 pnpm build --force                                              # a cold build, when Turbo's cache would replay one
+pnpm --filter @styleframe/testing-integration check:types       # the published types, after a build
 pnpm lint:actions                                               # actionlint, after a workflow change
 ```
 

@@ -26,6 +26,7 @@
 		"start": "tsx src/main.ts",
 		"setup": "tsx src/setup.ts",
 		"update": "tsx src/update.ts",
+		"check:types": "tsx src/types.ts",
 		"dev": "vite build --watch",
 		"build": "pnpm typecheck && vite build",
 		"typecheck": "tsc --noEmit",
