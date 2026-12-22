@@ -1,5 +1,16 @@
 # @styleframe/playground
 
+## 0.1.12
+
+### Patch Changes
+
+- Updated dependencies [[`8b4b93f`](https://github.com/uxfront-com/styleframe/commit/8b4b93fe5d338a4e4b4531da29ca9561c10c3a52), [`c69f7d1`](https://github.com/uxfront-com/styleframe/commit/c69f7d184df41258af017d57128b131324082eb6)]:
+  - @styleframe/core@3.8.3
+  - @styleframe/runtime@3.2.4
+  - @styleframe/scanner@3.3.1
+  - @styleframe/theme@4.1.0
+  - @styleframe/transpiler@3.5.2
+
 ## 0.1.11
 
 ### Patch Changes

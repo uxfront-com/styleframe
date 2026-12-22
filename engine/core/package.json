@@ -1,6 +1,6 @@
 {
 	"name": "@styleframe/core",
-	"version": "3.8.2",
+	"version": "3.8.3",
 	"keywords": [
 		"css-in-ts",
 		"design-system",
@@ -52,7 +52,7 @@
 	},
 	"devDependencies": {
 		"@styleframe/config-typescript": "workspace:^3.0.1",
-		"@styleframe/config-vite": "workspace:^3.1.3",
+		"@styleframe/config-vite": "workspace:^3.1.4",
 		"@styleframe/license": "catalog:",
 		"@vitest/coverage-v8": "catalog:",
 		"typescript": "catalog:",
