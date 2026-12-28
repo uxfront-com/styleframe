@@ -44,7 +44,9 @@
 		"@iconify-json/vscode-icons": "catalog:docs",
 		"@nuxt/kit": "catalog:docs",
 		"@uxfront/site-checks": "catalog:docs",
+		"@vitejs/plugin-vue": "catalog:nuxt",
 		"h3": "catalog:docs",
+		"jsdom": "catalog:",
 		"typescript": "catalog:nuxt",
 		"vitest": "catalog:",
 		"vue-tsc": "catalog:nuxt"

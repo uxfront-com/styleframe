@@ -515,9 +515,15 @@ importers:
       '@uxfront/site-checks':
         specifier: catalog:docs
         version: 0.1.2
+      '@vitejs/plugin-vue':
+        specifier: catalog:nuxt
+        version: 6.0.11(vite@8.3.8(@types/node@24.10.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(vue@3.5.46(typescript@6.0.3))
       h3:
         specifier: catalog:docs
         version: 1.15.11
+      jsdom:
+        specifier: 'catalog:'
+        version: 29.1.1(@noble/hashes@2.4.0)
       typescript:
         specifier: catalog:nuxt
         version: 6.0.3

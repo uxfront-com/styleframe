@@ -1,8 +1,9 @@
 /**
- * The origin of Inkline's deployed preview. The URL is the only link between
- * the docs and Inkline: the docs take no package dependency on it.
+ * The host of Inkline's deployed previews, which has a subdomain for each
+ * framework target. The URL is the only link between the docs and Inkline: the
+ * docs take no package dependency on it.
  */
-export const INKLINE_PREVIEW_ORIGIN = "https://preview.inkline.io";
+const INKLINE_PREVIEW_HOST = "preview.inkline.io";
 
 export type InklineExampleTheme = "light" | "dark";
 
@@ -15,6 +16,14 @@ export interface InklineExampleUrlOptions {
 	controls?: boolean;
 	/** The color mode the frame starts in. */
 	theme: InklineExampleTheme;
+}
+
+/**
+ * The origin of a target's own preview, which its frames load from and
+ * exchange messages with.
+ */
+export function inklinePreviewOrigin(target: string): string {
+	return `https://${target}.${INKLINE_PREVIEW_HOST}`;
 }
 
 /**
@@ -35,7 +44,7 @@ export function inklineExampleUrl({
 	params.set("theme", theme);
 	params.set("resize", "true");
 
-	return `${INKLINE_PREVIEW_ORIGIN}/embed.html?${params.toString()}`;
+	return `${inklinePreviewOrigin(target)}/embed.html?${params.toString()}`;
 }
 
 /**
@@ -47,17 +56,18 @@ export function inklineExampleThemeMessage(theme: InklineExampleTheme) {
 
 /**
  * Reads the content height from a frame's resize message. Returns `null` for
- * any message that doesn't come from `frameWindow` on the preview's origin, or
- * that isn't a resize message with a positive height.
+ * any message that doesn't come from `frameWindow` on the origin of the
+ * preview of `target`, or that isn't a resize message with a positive height.
  */
 export function inklineExampleHeight(
 	event: Pick<MessageEvent, "data" | "origin" | "source">,
 	frameWindow: Window | null | undefined,
+	target: string,
 ): number | null {
 	if (!frameWindow || event.source !== frameWindow) {
 		return null;
 	}
-	if (event.origin !== INKLINE_PREVIEW_ORIGIN) {
+	if (event.origin !== inklinePreviewOrigin(target)) {
 		return null;
 	}
 
