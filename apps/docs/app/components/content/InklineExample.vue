@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useIntersectionObserver } from "@vueuse/core";
-import { INKLINE_PREVIEW_ORIGIN, inklineExampleHeight, inklineExampleThemeMessage, inklineExampleUrl } from '~/utils/inklineExample';
+import { inklineExampleHeight, inklineExampleThemeMessage, inklineExampleUrl, inklinePreviewOrigin } from '~/utils/inklineExample';
 import type { InklineExampleTheme } from '~/utils/inklineExample';
 
 interface Props {
@@ -32,18 +32,21 @@ const theme = computed<InklineExampleTheme>(() =>
 
 // The URL is built once, when the frame mounts. A later mode change goes to
 // the frame as a message, since a new URL would reload it and lose the
-// reader's control values.
-const src = ref<string | null>(null);
+// reader's control values. The frame's messages keep to the target it loaded.
+const frame = ref<{ src: string; target: string } | null>(null);
 const { stop } = useIntersectionObserver(
 	containerRef,
 	([entry]) => {
 		if (entry?.isIntersecting) {
-			src.value = inklineExampleUrl({
-				example: props.example,
+			frame.value = {
+				src: inklineExampleUrl({
+					example: props.example,
+					target: props.target,
+					controls: props.controls,
+					theme: theme.value,
+				}),
 				target: props.target,
-				controls: props.controls,
-				theme: theme.value,
-			});
+			};
 			stop();
 		}
 	},
@@ -59,14 +62,16 @@ const frameHeight = computed(
 );
 
 function sendTheme() {
+	if (!frame.value) {return;}
 	iframeRef.value?.contentWindow?.postMessage(
 		inklineExampleThemeMessage(theme.value),
-		INKLINE_PREVIEW_ORIGIN,
+		inklinePreviewOrigin(frame.value.target),
 	);
 }
 
 function onMessage(event: MessageEvent) {
-	const height = inklineExampleHeight(event, iframeRef.value?.contentWindow);
+	if (!frame.value) {return;}
+	const height = inklineExampleHeight(event, iframeRef.value?.contentWindow, frame.value.target);
 	if (height !== null) {messageHeight.value = height;}
 }
 
@@ -84,9 +89,9 @@ watch(theme, sendTheme);
 <template>
 	<div ref="container" class="inkline-example" :style="{ height: `${frameHeight}px` }">
 		<iframe
-			v-if="src"
+			v-if="frame"
 			ref="iframe"
-			:src="src"
+			:src="frame.src"
 			:title="title"
 			width="100%"
 			height="100%"

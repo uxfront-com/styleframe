@@ -238,7 +238,7 @@ controls: true
 ::
 ```
 
-Embeds one example from Inkline's deployed preview, by its URL alone. The docs take no package dependency on Inkline. Its props:
+Embeds one example from its target's own Inkline preview, `https://<target>.preview.inkline.io`, by its URL alone. The frame exchanges its height and color mode with that origin only. The docs take no package dependency on Inkline. Its props:
 
 - `example`: the full Inkline example id.
 - `title`: the frame's accessible name. Required.
