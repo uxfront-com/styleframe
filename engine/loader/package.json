@@ -42,7 +42,7 @@
 	"scripts": {
 		"dev": "vite build --watch",
 		"build": "pnpm typecheck && vite build",
-		"typecheck": "tsc --noEmit",
+		"typecheck": "tsrs --noEmit --fast",
 		"test": "vitest run --passWithNoTests",
 		"test:dev": "vitest --watch",
 		"playground:build": "tsx playground/build.ts",
@@ -61,6 +61,7 @@
 		"@styleframe/license": "catalog:",
 		"@styleframe/transpiler": "workspace:^3.5.1",
 		"@vitest/coverage-v8": "catalog:",
+		"tsrs": "catalog:",
 		"tsx": "catalog:",
 		"typescript": "catalog:",
 		"unplugin-dts": "catalog:",

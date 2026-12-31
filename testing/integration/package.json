@@ -29,7 +29,7 @@
 		"check:types": "tsx src/types.ts",
 		"dev": "vite build --watch",
 		"build": "pnpm typecheck && vite build",
-		"typecheck": "tsc --noEmit",
+		"typecheck": "tsrs --noEmit --fast",
 		"test": "vitest run --passWithNoTests",
 		"test:dev": "vitest --watch",
 		"test:e2e": "pnpm exec playwright test"
@@ -50,6 +50,7 @@
 		"playwright": "catalog:",
 		"shelljs": "^0.10.0",
 		"styleframe": "workspace:^3.9.2",
+		"tsrs": "catalog:",
 		"tsx": "catalog:",
 		"typescript": "catalog:",
 		"vite": "catalog:",

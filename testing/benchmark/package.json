@@ -9,7 +9,7 @@
 		"build:tailwind": "tsx src/tailwind/build.ts",
 		"visual": "tsx src/visual-compare.ts",
 		"test:parity": "playwright test",
-		"typecheck": "tsc --noEmit",
+		"typecheck": "tsrs --noEmit --fast",
 		"test": "vitest run --passWithNoTests"
 	},
 	"devDependencies": {
@@ -25,6 +25,7 @@
 		"playwright": "catalog:",
 		"styleframe": "workspace:^",
 		"tailwindcss": "catalog:nuxt",
+		"tsrs": "catalog:",
 		"tsx": "catalog:",
 		"typescript": "catalog:",
 		"vitest": "catalog:"
