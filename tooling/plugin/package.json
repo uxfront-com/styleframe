@@ -74,7 +74,7 @@
 		"consola": "catalog:",
 		"importree": "catalog:",
 		"jiti": "catalog:",
-		"unplugin": "^3.7.0"
+		"unplugin": "^3.8.0"
 	},
 	"devDependencies": {
 		"@farmfe/core": "^1.7.11",
@@ -92,7 +92,7 @@
 		"typescript": "catalog:",
 		"vite": "catalog:",
 		"vitest": "catalog:",
-		"webpack": "^5.113.0"
+		"webpack": "^5.114.4"
 	},
 	"peerDependencies": {
 		"@farmfe/core": ">=1",
