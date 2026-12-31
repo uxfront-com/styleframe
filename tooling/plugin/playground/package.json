@@ -8,8 +8,8 @@
 		"start": "vite"
 	},
 	"devDependencies": {
-		"@styleframe/runtime": "workspace:^3.2.3",
-		"@styleframe/theme": "workspace:^4.0.0",
+		"@styleframe/runtime": "workspace:^3.2.4",
+		"@styleframe/theme": "workspace:^4.1.0",
 		"@vitejs/plugin-vue": "catalog:nuxt",
 		"styleframe": "workspace:^3.9.2",
 		"vite": "catalog:",
