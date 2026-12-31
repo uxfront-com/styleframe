@@ -1,5 +1,11 @@
 # @styleframe/config-vite
 
+## 3.1.4
+
+### Patch Changes
+
+- [#482](https://github.com/uxfront-com/styleframe/pull/482) [`8b4b93f`](https://github.com/uxfront-com/styleframe/commit/8b4b93fe5d338a4e4b4531da29ca9561c10c3a52) Thanks [@alexgrozav](https://github.com/alexgrozav)! - Fix the published types for TypeScript projects on `moduleResolution: "node16"` or `"nodenext"`. The declarations imported each other without a file extension, which those modes don't resolve, so imports like `styleframe` from `@styleframe/core` failed with `TS2305`, and type-checking dependencies (`skipLibCheck: false`) failed with `TS2834`. Every relative import in a `.d.ts`, `.d.mts` or `.d.cts` file now has its extension, so the types resolve from ESM and from CommonJS. `Jiti` and `JitiOptions` from `@styleframe/loader` keep their names and now come from the type of `createJiti`. `createViteConfig` from `@styleframe/config-vite` adds the extensions to every declaration it builds, and stops a build whose declarations import a file that doesn't exist.
+
 ## 3.1.3
 
 ### Patch Changes
