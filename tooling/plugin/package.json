@@ -59,7 +59,7 @@
 	"scripts": {
 		"build": "tsdown",
 		"dev": "tsdown -w",
-		"typecheck": "tsc --noEmit",
+		"typecheck": "tsrs --noEmit --fast",
 		"start": "tsx src/index.ts",
 		"playground:build": "cd playground && pnpm run build",
 		"playground:start": "cd playground && pnpm run start",
@@ -87,6 +87,7 @@
 		"nodemon": "^3.1.14",
 		"rollup": "^4.68.8",
 		"tsdown": "catalog:",
+		"tsrs": "catalog:",
 		"tsx": "catalog:",
 		"typescript": "catalog:",
 		"vite": "catalog:",

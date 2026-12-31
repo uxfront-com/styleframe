@@ -44,7 +44,7 @@
 	"scripts": {
 		"dev": "vite build --watch",
 		"build": "pnpm typecheck && vite build",
-		"typecheck": "tsc --noEmit",
+		"typecheck": "tsrs --noEmit --fast",
 		"test": "vitest run",
 		"test:dev": "vitest --watch"
 	},
@@ -59,6 +59,7 @@
 		"@styleframe/core": "workspace:^3.8.1",
 		"@styleframe/transpiler": "workspace:^3.5.1",
 		"@vitest/coverage-v8": "catalog:",
+		"tsrs": "catalog:",
 		"typescript": "catalog:",
 		"unplugin-dts": "catalog:",
 		"vite": "catalog:",

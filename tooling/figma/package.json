@@ -42,7 +42,7 @@
 		"build:lib": "tsdown",
 		"build:plugin": "vite build --mode code && vite build",
 		"dev": "tsdown -w",
-		"typecheck": "tsc --noEmit",
+		"typecheck": "tsrs --noEmit --fast",
 		"test": "vitest run"
 	},
 	"dependencies": {
@@ -55,6 +55,7 @@
 		"@styleframe/config-typescript": "workspace:^",
 		"@vitest/coverage-v8": "catalog:",
 		"tsdown": "catalog:",
+		"tsrs": "catalog:",
 		"typescript": "catalog:",
 		"vite": "catalog:",
 		"vite-plugin-singlefile": "^2.3.4",

@@ -40,7 +40,7 @@
 	"scripts": {
 		"build": "tsdown",
 		"dev": "tsdown -w",
-		"typecheck": "tsc --noEmit",
+		"typecheck": "tsrs --noEmit --fast",
 		"test": "vitest run"
 	},
 	"dependencies": {
@@ -51,6 +51,7 @@
 		"@types/culori": "^2.1.1",
 		"@vitest/coverage-v8": "catalog:",
 		"tsdown": "catalog:",
+		"tsrs": "catalog:",
 		"typescript": "catalog:",
 		"vitest": "catalog:"
 	}

@@ -167,7 +167,7 @@
 		"build": "tsdown",
 		"dev": "tsdown --watch",
 		"test": "vitest run --passWithNoTests",
-		"typecheck": "tsc --noEmit",
+		"typecheck": "tsrs --noEmit --fast",
 		"release": "bumpp && npm publish"
 	},
 	"dependencies": {
@@ -185,6 +185,7 @@
 		"@vitest/coverage-v8": "catalog:",
 		"bumpp": "catalog:",
 		"tsdown": "catalog:",
+		"tsrs": "catalog:",
 		"typescript": "catalog:",
 		"vitest": "catalog:"
 	},
