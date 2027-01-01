@@ -57,7 +57,7 @@ catalogs:
     # out of the head from there.
     "@nuxt/fonts": ^1.2.0
     "@nuxt/kit": ^4.6.4
-    "@uxfront/layer-docs": ^0.13.0
+    "@uxfront/layer-docs": ^0.14.0
     "@uxfront/layer-ui": ^0.2.3
     "@uxfront/scene": ^0.8.1
     "@uxfront/site-checks": 0.1.2
