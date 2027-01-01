@@ -74,7 +74,7 @@
 		"consola": "catalog:",
 		"importree": "catalog:",
 		"jiti": "catalog:",
-		"unplugin": "^3.7.0"
+		"unplugin": "^3.8.0"
 	},
 	"devDependencies": {
 		"@farmfe/core": "^1.7.11",
@@ -84,7 +84,7 @@
 		"@styleframe/core": "workspace:^",
 		"@types/node": "catalog:",
 		"@vitest/coverage-v8": "catalog:",
-		"nodemon": "^3.1.14",
+		"nodemon": "^3.1.15",
 		"rollup": "^4.68.8",
 		"tsdown": "catalog:",
 		"tsrs": "catalog:",
@@ -92,7 +92,7 @@
 		"typescript": "catalog:",
 		"vite": "catalog:",
 		"vitest": "catalog:",
-		"webpack": "^5.113.0"
+		"webpack": "^5.114.5"
 	},
 	"peerDependencies": {
 		"@farmfe/core": ">=1",
